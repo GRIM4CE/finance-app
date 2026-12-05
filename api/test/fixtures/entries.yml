@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  account: one
+  category: one
+  amount_cents: 1
+  occurred_on: 2026-12-05
+  description: MyString
+  external_id: MyString
+
+two:
+  account: two
+  category: two
+  amount_cents: 1
+  occurred_on: 2026-12-05
+  description: MyString
+  external_id: MyString
