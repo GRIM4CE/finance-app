@@ -3,9 +3,9 @@ class AccountsController < ApplicationController
 
   # GET /accounts
   def index
-    @accounts = Account.all
+    @accounts = Account.active.order(:name)
 
-    render json: @accounts
+    render json: @accounts.as_json(methods: :current_balance)
   end
 
   # GET /accounts/1
@@ -39,13 +39,14 @@ class AccountsController < ApplicationController
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_account
-      @account = Account.find(params.expect(:id))
-    end
 
-    # Only allow a list of trusted parameters through.
-    def account_params
-      params.expect(account: [ :name, :kind, :institution, :currency ])
-    end
+  # Use callbacks to share common setup or constraints between actions.
+  def set_account
+    @account = Account.find(params.expect(:id))
+  end
+
+  # Only allow a list of trusted parameters through.
+  def account_params
+    params.expect(account: [ :name, :kind, :institution, :currency ])
+  end
 end
