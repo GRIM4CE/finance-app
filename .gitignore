@@ -3,4 +3,5 @@
 .fleet
 .idea
 
-.env
+.env*
+!.env.example
