@@ -1,0 +1,162 @@
+# Web app context
+
+Nuxt 4 + Vue 3 frontend for the finance app. Talks to the Rails API through
+Nitro server routes in `server/api/` (`runtimeConfig.apiBase`), never directly
+from the browser.
+
+## Architecture
+
+Nuxt layers under `layers/`, auto-registered. Horizontal layers are shared by
+every feature; vertical layers own one feature end to end.
+
+| Layer | Kind | Owns |
+| --- | --- | --- |
+| `layers/ui` | horizontal | Design tokens, base CSS, type roles, `Ui*` components |
+| `layers/shared` | horizontal | Auto-imported helpers (`formatMoney`) |
+| `layers/accounts` | vertical | Accounts pages, components, composables, types, `server/api` route |
+| `app/` | host | `app.vue`, layouts, the primary nav list |
+
+Rules:
+
+- A feature layer may use `ui` and `shared`. It must not import from another
+  feature layer; lift shared code into a horizontal layer instead.
+- `ui` components are presentational: props in, markup out. No fetching, no
+  feature types. Prefix `Ui`.
+- New feature = new `layers/<feature>/` with its own `nuxt.config.ts`, `pages/`, `components/`
+  and (if it needs the API) `server/api/`. Add its link to the nav in
+  `app/layouts/default.vue`.
+
+## Styling
+
+Plain CSS custom properties and scoped component styles. No Tailwind, no CSS
+framework.
+
+- Tokens live in `layers/ui/assets/css/tokens/`: `palette.css` (the only
+  place a hex is written), `roles.css`, `typography.css`, `geometry.css`,
+  `motion.css`.
+- Components read **roles** (`--surface`, `--text-secondary`, `--danger`),
+  never palette colors, and spacing from `--space-*`.
+- Font properties come from the type roles in `type.css` (`.t-h1`, `.t-small`,
+  `.t-mono` …), normally through `<UiText variant tone>`.
+- Dark only, so the roles sit on `:root`; there is no `data-theme` switch.
+- Figtree and JetBrains Mono load from Google Fonts via a `<link>` set in
+  `layers/ui/nuxt.config.ts`.
+
+## Decisions
+
+- The look follows the design system's `ledger` theme, not the old app's
+  shipped Tailwind styling, where the two differ (see the table below).
+- Page column is the `dense` measure (768px), which is also the old app's
+  width.
+- There is no typecheck, lint or test tooling in `web/` yet. `npx nuxt build`
+  is the only check available.
+
+## Design sources
+
+The look is ported from two places. Neither is a dependency — this app owns its
+own tokens and components and must not import `@grim4ce/design-system`.
+
+| Source | Path | What it is |
+| --- | --- | --- |
+| Old finance app | `~/Code/polyrepo/apps/finance` | SvelteKit + Tailwind 4 PWA. The look we are matching. |
+| Design system | `~/Code/polyrepo/packages/design-system` | Framework-agnostic custom elements + CSS tokens. Its `ledger` theme is the finance look, re-expressed as roles. |
+
+The old app does **not** consume the design system (its Dockerfile and CI are
+only pre-wired for it). Its look is Tailwind utilities over a remapped palette
+in `src/app.css`. The design system was derived from it afterwards, so the two
+disagree in places — see "Where the two sources disagree". This app follows
+the design system side.
+
+Files worth reading in the design system: `tokens/palette.css` (Finance block),
+`tokens/themes.css` (`[data-theme="ledger"]`), `tokens/semantic.css` (role
+names), `tokens/typography.css`, `tokens/geometry.css`, `tokens/base.css`,
+`ui_kits/finance/README.md`.
+
+## Color
+
+Dark only. The neutral is a Yale Blue ramp; the old app remaps Tailwind `slate`
+onto it.
+
+| Step | Hex | Old app use (`slate-*`) |
+| --- | --- | --- |
+| 50 | `#e1eef7` | |
+| 100 | `#c3deef` | primary text |
+| 200 | `#a4cde7` | hover text |
+| 300 | `#68acd7` | accent, focus ring |
+| 400 | `#4a9ccf` | secondary text, eyebrows |
+| 500 | `#2b74a1` | tertiary text, micro labels |
+| 600 | `#235e83` | |
+| 700 | `#1b4965` | control borders (brand source color) |
+| 800 | `#153a51` | card borders, dividers |
+| 900 | `#102b3c` | card surface |
+| 950 | `#0b1d28` | page ground, `theme-color` |
+
+Status colors carry direction, never decoration:
+
+| Meaning | Name | Hex | Old app Tailwind family |
+| --- | --- | --- | --- |
+| Income, gain | Tea Green (s20) | `#83dc95` | `emerald` |
+| Caution, over-trend | Light Caramel | `#f0b67f` | `amber` |
+| Loss, liability, destructive | Vibrant Coral | `#fe5f55` | `red` |
+| Generated commentary | Info violet | `#8b8bd6` | `indigo` |
+
+Sand Dune `#d6d1b1` and Beige `#eef5db` exist for the pie chart only. The full
+50–950 ramps for red, emerald and amber are in the old app's `src/app.css`.
+
+Role names used by the design system's `ledger` theme (components read roles,
+never raw palette colors):
+
+- Ground: `--ground` 950, `--surface` 900, `--surface-hover` 800, `--well` 950
+- Text: `--text-primary` 100, `--text-secondary` 300, `--text-tertiary` 500
+- Accent: `--accent` 300, `--accent-press` 200, `--on-accent` 950
+- Lines: `--hairline` `rgba(21,58,81,.9)`, `--line-outline` 700, `--line-field` 700
+- Status: `--success`, `--warning`, `--danger`, `--info`, each with a `-fill`
+  wash at 10–12% alpha
+- Misc: `--hover-wash` `rgba(195,222,239,.06)`, `--scrim` `rgb(11 29 40 / .7)`
+
+## Typography
+
+- Money is always tabular (`font-variant-numeric: tabular-nums`). Amounts are
+  integer minor units plus a currency code; never floats.
+- Eyebrows are the scan layer: uppercase, tracked, small, secondary colour.
+- Old app scale (Tailwind): page title `text-3xl font-semibold` (30px/600),
+  body 16px, secondary `text-sm` (14px), meta `text-xs` (12px), micro labels
+  `text-[11px] uppercase tracking-wide`.
+- Design system scale: title 30px, heading 20px, body 16px, small 13px,
+  caption 12.5px, micro 11.5px; leadings 1 / 1.2 / 1.4 / 1.5; eyebrow tracking
+  0.1em.
+- Inputs must compute to ≥16px on coarse pointers or iOS Safari zooms.
+
+## Geometry and layout
+
+- Flat. Separation is a 1px border, not a shadow.
+- Single centred column: old app `max-w-3xl` (768px), 16px page inset, 24px
+  top, all padded with `env(safe-area-inset-*)` for PWA standalone.
+- Spacing is a 4px rhythm; sections stack at 24px, card contents at 12–16px.
+- Old app card: `rounded-lg border border-slate-800 bg-slate-900 p-5`
+  (8px radius, 20px padding). List card: same shell with `divide-y` rows at
+  `p-4`. Empty state: dashed border, centred `text-sm` secondary text, `p-8`.
+- Status card: matching border + wash, e.g. `border-amber-900 bg-amber-950/30`.
+- Primary nav: text links right-aligned at top, `aria-current="page"` gets
+  primary text + medium weight. Section sub-nav is a fixed bottom bar of pill
+  links; the current pill inverts (light fill, dark text).
+
+## Where the two sources disagree
+
+| | Old app (what shipped) | Design system `ledger` |
+| --- | --- | --- |
+| Body font | Tailwind default system sans | Figtree (Google Fonts) |
+| Numbers | system sans + `tabular-nums` | JetBrains Mono + `tabular-nums` |
+| Heading weight | 600 | 900 |
+| Card radius | 8px | 22px |
+| Buttons / small controls | 4px rectangles | pills (999px) |
+| Secondary text | yale-400 | yale-300 |
+| Content width | 768px | 480px column / 768px dense |
+| Page inset | 16px | 26px (16px ≤480px) |
+
+## Reference markup: an account row in the old app
+
+From `src/routes/accounts/archived/+page.svelte` — name (medium, truncates)
+over a meta line `kind · institution`, balance right-aligned and semibold,
+coral when a liability or negative, with a `text-xs` tertiary "as of" line
+beneath.

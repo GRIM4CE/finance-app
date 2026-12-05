@@ -1,0 +1,25 @@
+/* Raw colors. The only place a hex value is written; everything else reads a
+   role from roles.css. */
+:root {
+  --color-vibrant-coral: #fe5f55;
+  --color-light-caramel: #f0b67f;
+  --color-sand-dune: #d6d1b1;
+  --color-tea-green: #c7efcf;
+  --color-tea-green-s20: #83dc95;
+  --color-beige: #eef5db;
+  --color-yale-blue: #1b4965;
+  --color-info-violet: #8b8bd6;
+
+  /* Yale Blue is the neutral: the source color sits at 700. */
+  --color-yale-50: #e1eef7;
+  --color-yale-100: #c3deef;
+  --color-yale-200: #a4cde7;
+  --color-yale-300: #68acd7;
+  --color-yale-400: #4a9ccf;
+  --color-yale-500: #2b74a1;
+  --color-yale-600: #235e83;
+  --color-yale-700: var(--color-yale-blue);
+  --color-yale-800: #153a51;
+  --color-yale-900: #102b3c;
+  --color-yale-950: #0b1d28;
+}

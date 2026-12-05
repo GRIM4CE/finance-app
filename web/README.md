@@ -1,75 +1,19 @@
-# Nuxt Minimal Starter
+# Finance web
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
-
-## Setup
-
-Make sure to install dependencies:
+Nuxt 4 frontend for the finance app. Run it with Docker from the repo root (see the root README), or locally:
 
 ```bash
-# npm
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
+NUXT_API_BASE=http://localhost:3001 npm run dev
 ```
 
-## Development Server
+## Structure
 
-Start the development server on `http://localhost:3000`:
+| Path | What it is |
+|---|---|
+| `app/` | Host app: `app.vue`, layouts, primary nav |
+| `layers/ui/` | Design tokens, base styles and `Ui*` components |
+| `layers/shared/` | Shared helpers |
+| `layers/accounts/` | Accounts feature: page, components, API route |
 
-```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
-```
-
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+Each feature gets its own layer; `ui` and `shared` are used by all of them. See `CLAUDE.md` for the design tokens and conventions.

@@ -1,0 +1,41 @@
+/* Two families. Figtree carries everything readable; JetBrains Mono is for
+   figures and metadata, never body copy. */
+:root {
+  --font-body: "Figtree", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-body);
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  --weight-body: 400;
+  --weight-medium: 500;
+  --weight-label: 600;
+  --weight-strong: 700;
+  --weight-action: 800;
+  --weight-display: 900;
+
+  --text-hero: 54px;
+  --text-title: 30px;
+  --text-heading: 20px;
+  --text-subheading: 17px;
+  --text-body: 16px; /* also the iOS no-zoom floor for inputs */
+  --text-body-sm: 15px;
+  --text-label: 14.5px;
+  --text-small: 13px;
+  --text-caption: 12.5px;
+  --text-chip: 12px;
+  --text-micro: 11.5px;
+  --text-tag: 10.5px;
+
+  --leading-none: 1;
+  --leading-tight: 1.2;
+  --leading-snug: 1.4;
+  --leading-body: 1.5;
+
+  --tracking-display: -0.02em;
+  --tracking-action: -0.01em;
+  --tracking-wordmark: -0.03em;
+  --tracking-eyebrow: 0.1em;
+}
+
+@media (max-width: 359px) {
+  :root { --text-hero: 44px; }
+}

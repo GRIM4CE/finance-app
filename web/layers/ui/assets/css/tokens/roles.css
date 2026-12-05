@@ -1,0 +1,45 @@
+/* Roles: what components reference. Never a palette color in a component. */
+:root {
+  color-scheme: dark;
+
+  --ground: var(--color-yale-950);
+  --ground-raised: var(--color-yale-900);
+  --surface: var(--color-yale-900);
+  --surface-hover: var(--color-yale-800);
+  --well: var(--color-yale-950);
+
+  --accent: var(--color-yale-300);
+  --accent-press: var(--color-yale-200);
+  --on-accent: var(--color-yale-950);
+  --accent-tint: rgba(104, 172, 215, 0.1);
+  --accent-tint-hover: rgba(104, 172, 215, 0.16);
+
+  --text-primary: var(--color-yale-100);
+  --text-secondary: var(--color-yale-300);
+  --text-tertiary: var(--color-yale-500);
+
+  --tint: var(--color-yale-700);
+  --tint-fill: rgba(27, 72, 101, 0.5);
+
+  /* Status carries direction: green is income and gain, caramel is caution,
+     coral is loss and liability, violet is generated commentary. */
+  --success: var(--color-tea-green-s20);
+  --success-fill: rgba(131, 220, 149, 0.12);
+  --warning: var(--color-light-caramel);
+  --warning-fill: rgba(240, 182, 127, 0.1);
+  --danger: var(--color-vibrant-coral);
+  --danger-fill: rgba(254, 94, 82, 0.12);
+  --info: var(--color-info-violet);
+  --info-fill: rgba(139, 139, 214, 0.1);
+
+  --hairline: rgba(21, 58, 81, 0.9);
+  --hairline-soft: rgba(21, 58, 81, 0.6);
+  --line-outline: var(--color-yale-700);
+  --line-muted: var(--color-yale-800);
+  --line-field: var(--color-yale-700);
+
+  --hover-wash: rgba(195, 222, 239, 0.06);
+  --focus-ring: var(--color-yale-300);
+  --selection: rgba(104, 172, 215, 0.3);
+  --scrim: rgb(11 29 40 / 0.7);
+}

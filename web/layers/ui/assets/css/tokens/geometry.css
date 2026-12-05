@@ -1,0 +1,51 @@
+/* Radii, borders, spacing and measures. Flat by default: separation is a
+   hairline, not a shadow. */
+:root {
+  --radius-pill: 999px;
+  --radius-field: 10px;
+  --radius-control: 8px;
+  --radius-panel: 14px;
+  --radius-modal: 16px;
+  --radius-card: 22px;
+  --radius-focus: 4px;
+
+  --border-hairline: 1px;
+  --border-outline: 1.5px;
+
+  --space-1: 4px;
+  --space-2: 6px;
+  --space-3: 8px;
+  --space-4: 10px;
+  --space-5: 12px;
+  --space-6: 14px;
+  --space-7: 16px;
+  --space-8: 20px;
+  --space-9: 22px;
+  --space-10: 26px;
+  --space-12: 32px;
+  --space-14: 40px;
+  --space-16: 48px;
+
+  --content-max: 480px;
+  --reading-max: 560px;
+  --dense-max: 768px;
+  --shell-max: 1080px;
+
+  --page-pad-t: 20px;
+  --page-pad-x: 16px;
+  --page-pad-b: 40px;
+
+  --ring-focus: 2px;
+  --ring-offset: 2px;
+
+  --opacity-muted: 0.6;
+  --opacity-disabled: 0.5;
+}
+
+@media (min-width: 900px) {
+  :root {
+    --page-pad-t: 28px;
+    --page-pad-x: 32px;
+    --page-pad-b: 60px;
+  }
+}
