@@ -12,8 +12,8 @@ every feature; vertical layers own one feature end to end.
 | Layer | Kind | Owns |
 | --- | --- | --- |
 | `layers/ui` | horizontal | Design tokens, global styles, type roles, mixins, `D*` components |
-| `layers/shared` | horizontal | Auto-imported helpers (`formatMoney`, `formatSignedMoney`, `formatPercent`, `formatDate`, `formatDay`, `formatMonth`) |
-| `layers/accounts` | vertical | Accounts pages, components, composables, types, `server/api` route |
+| `layers/shared` | horizontal | Auto-imported helpers (`formatMoney`, `formatSignedMoney`, `formatPercent`, `formatDate`, `formatDay`, `formatMonth`, `deltaProps`), money types in `types/`, and server helpers used by more than one feature in `server/utils/` (stale balances) |
+| `layers/overview` | vertical | `/`: a snippet of each other area. What is built and what is waiting on Rails is listed in `docs/plans/overview.md` |
 | `layers/portfolio` | vertical | `/portfolio`: net worth and accounts grouped by owner. Its `server/api/portfolio` route shapes Rails' `/accounts` for the page |
 | `layers/transactions` | vertical | `/transactions`: one month of entries with account and category filters. Its `server/api/transactions` route groups Rails' `/entries?month=…` by day and totals the month |
 | `layers/{activity,planning,stocks,settings}` | vertical | One placeholder page each, at `/<name>` |

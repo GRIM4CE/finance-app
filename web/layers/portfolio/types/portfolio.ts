@@ -1,16 +1,8 @@
-/** Amounts are integer minor units. `percent` is a fraction, or null when there is no earlier balance to compare with. */
-export type Change = { amount: number; percent: number | null }
+import type { Change, CurrencyTotal } from "~~/layers/shared/types/money"
+
+export type { Change, CurrencyTotal }
 
 export type CurrencyAmount = { currency: string; amount: number }
-
-export type CurrencyTotal = {
-  currency: string
-  net: number
-  assets: number
-  liabilities: number
-  month: Change
-  year: Change
-}
 
 export type PortfolioAccount = {
   id: number

@@ -1,4 +1,6 @@
-import type { Change, CurrencyAmount, CurrencyTotal, Portfolio, PortfolioAccount, PortfolioGroup } from "../../types/portfolio"
+import { isStaleBalance } from "~~/layers/shared/server/utils/balances"
+import type { Change, CurrencyTotal } from "~~/layers/shared/types/money"
+import type { CurrencyAmount, Portfolio, PortfolioAccount, PortfolioGroup } from "../../types/portfolio"
 
 /** One account as `GET /accounts` returns it. Balances are signed: a liability is negative. */
 export type ApiAccount = {
@@ -15,9 +17,6 @@ export type ApiAccount = {
   balance_one_year_ago: number
   owners: { id: number; name: string }[]
 }
-
-const STALE_AFTER_DAYS = 30
-const DAY_MS = 24 * 60 * 60 * 1000
 
 const KIND_LABELS: Record<string, string> = {
   checking: "Checking",
@@ -40,19 +39,9 @@ const SUBTYPE_LABELS: Record<string, string> = {
 const JOINT = { key: "joint", label: "Joint", order: Number.MAX_SAFE_INTEGER - 1 }
 const UNASSIGNED = { key: "unassigned", label: "Unassigned", order: Number.MAX_SAFE_INTEGER }
 
-function change(now: number, before: number): Change {
+function balanceChange(now: number, before: number): Change {
   const amount = now - before
   return { amount, percent: before === 0 ? null : amount / Math.abs(before) }
-}
-
-function meta(account: ApiAccount): string {
-  const label = (account.subtype && SUBTYPE_LABELS[account.subtype]) || KIND_LABELS[account.kind] || account.kind
-  return [label, account.institution].filter(Boolean).join(" · ")
-}
-
-function isStale(recordedOn: string | null, today: Date): boolean {
-  if (!recordedOn) return true
-  return (today.getTime() - Date.parse(recordedOn)) / DAY_MS > STALE_AFTER_DAYS
 }
 
 /** Currencies with the most accounts first, so the main currency leads every list. */
@@ -72,9 +61,14 @@ function totalFor(currency: string, accounts: ApiAccount[]): CurrencyTotal {
     net,
     assets: net + liabilities,
     liabilities,
-    month: change(net, sum((a) => a.balance_one_month_ago)),
-    year: change(net, sum((a) => a.balance_one_year_ago)),
+    month: balanceChange(net, sum((a) => a.balance_one_month_ago)),
+    year: balanceChange(net, sum((a) => a.balance_one_year_ago)),
   }
+}
+
+function meta(account: ApiAccount): string {
+  const label = (account.subtype && SUBTYPE_LABELS[account.subtype]) || KIND_LABELS[account.kind] || account.kind
+  return [label, account.institution].filter(Boolean).join(" · ")
 }
 
 function groupOf(account: ApiAccount) {
@@ -92,9 +86,9 @@ function toAccount(account: ApiAccount, today: Date): PortfolioAccount {
     balance: account.current_balance,
     liability: account.liability,
     recordedOn: account.balance_recorded_on,
-    stale: isStale(account.balance_recorded_on, today),
-    month: change(account.current_balance, account.balance_one_month_ago),
-    year: change(account.current_balance, account.balance_one_year_ago),
+    stale: isStaleBalance(account.balance_recorded_on, today),
+    month: balanceChange(account.current_balance, account.balance_one_month_ago),
+    year: balanceChange(account.current_balance, account.balance_one_year_ago),
   }
 }
 
@@ -128,7 +122,7 @@ export function buildPortfolio(accounts: ApiAccount[], today: Date): Portfolio {
 
   return {
     totals: currencies.map((currency) => totalFor(currency, inCurrency(accounts, currency))),
-    staleCount: accounts.filter((account) => isStale(account.balance_recorded_on, today)).length,
+    staleCount: accounts.filter((account) => isStaleBalance(account.balance_recorded_on, today)).length,
     groups,
   }
 }

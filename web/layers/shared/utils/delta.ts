@@ -1,4 +1,4 @@
-import type { Change } from "../types/portfolio"
+import type { Change } from "../types/money"
 
 /** Props for <DDelta>: a gain is green, a loss is coral, and no change is a muted amount with no percentage. */
 export function deltaProps(change: Change, currency: string) {
