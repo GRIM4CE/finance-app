@@ -21,7 +21,7 @@
   </component>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
   .tone-primary { color: var(--text-primary); }
   .tone-secondary { color: var(--text-secondary); }
   .tone-tertiary { color: var(--text-tertiary); }

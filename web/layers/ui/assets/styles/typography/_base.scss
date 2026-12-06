@@ -1,0 +1,30 @@
+@use "../mixins/mq";
+@use "./roles";
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: var(--weight-body);
+  line-height: var(--leading-body);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  line-height: var(--leading-tight);
+  font-weight: var(--weight-display);
+}
+
+p { margin: 0; text-wrap: pretty; }
+
+// iOS Safari zooms the viewport when a focused control computes under 16px.
+@include mq.coarse-pointer {
+  input, select, textarea { font-size: var(--text-body); }
+}
+
+@each $name, $_ in roles.$roles {
+  .t-#{$name} { @include roles.role($name); }
+}

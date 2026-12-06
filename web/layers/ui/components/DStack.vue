@@ -10,7 +10,7 @@
   </component>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
   .stack {
     display: flex;
     flex-direction: column;

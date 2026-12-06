@@ -1,3 +1,5 @@
+@use "../mixins/mq";
+
 /* Two families. Figtree carries everything readable; JetBrains Mono is for
    figures and metadata, never body copy. */
 :root {
@@ -36,6 +38,6 @@
   --tracking-eyebrow: 0.1em;
 }
 
-@media (max-width: 359px) {
+@include mq.down(sm) {
   :root { --text-hero: 44px; }
 }

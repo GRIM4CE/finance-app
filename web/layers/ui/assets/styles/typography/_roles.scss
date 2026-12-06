@@ -1,0 +1,36 @@
+@use "sass:map";
+
+// Type roles. The one place font properties are declared: components include
+// a role or use its `.t-<role>` class (usually through <DText>) instead of
+// writing sizes and weights. DText's `TextVariant` lists the same names.
+$-display: (font-family: var(--font-display), line-height: var(--leading-tight));
+$-body: (font-family: var(--font-body));
+$-figure: (font-family: var(--font-mono), line-height: var(--leading-none), font-variant-numeric: tabular-nums);
+
+$roles: (
+  display: map.merge($-display, (font-size: var(--text-hero), font-weight: var(--weight-display), letter-spacing: var(--tracking-display))),
+  h1: map.merge($-display, (font-size: var(--text-title), font-weight: var(--weight-display), letter-spacing: var(--tracking-display))),
+  h2: map.merge($-display, (font-size: var(--text-heading), font-weight: var(--weight-action), letter-spacing: var(--tracking-display))),
+  h3: map.merge($-display, (font-size: var(--text-subheading), font-weight: var(--weight-action), letter-spacing: var(--tracking-action))),
+  h4: map.merge($-display, (font-size: var(--text-body-sm), font-weight: var(--weight-strong))),
+  wordmark: map.merge($-display, (font-size: var(--text-subheading), font-weight: var(--weight-display), letter-spacing: var(--tracking-wordmark), white-space: nowrap)),
+  body: map.merge($-body, (font-size: var(--text-body), font-weight: var(--weight-body), line-height: var(--leading-snug))),
+  body-strong: map.merge($-body, (font-size: var(--text-body), font-weight: var(--weight-medium), line-height: var(--leading-tight))),
+  label: map.merge($-body, (font-size: var(--text-label), font-weight: var(--weight-label), line-height: var(--leading-none))),
+  small: map.merge($-body, (font-size: var(--text-small), font-weight: var(--weight-body), line-height: var(--leading-snug))),
+  small-strong: map.merge($-body, (font-size: var(--text-small), font-weight: var(--weight-label), line-height: var(--leading-snug))),
+  caption: map.merge($-body, (font-size: var(--text-micro), font-weight: var(--weight-body), line-height: var(--leading-snug))),
+  eyebrow: map.merge($-body, (font-size: var(--text-micro), font-weight: var(--weight-strong), letter-spacing: var(--tracking-eyebrow), line-height: var(--leading-none), text-transform: uppercase)),
+  figure: map.merge($-figure, (font-size: var(--text-heading), font-weight: var(--weight-medium), letter-spacing: var(--tracking-action))),
+  figure-lg: map.merge($-figure, (font-size: var(--text-title), font-weight: var(--weight-medium), letter-spacing: var(--tracking-display))),
+  mono: map.merge($-figure, (font-size: var(--text-body-sm), font-weight: var(--weight-medium))),
+);
+
+@mixin role($name) {
+  @if not map.has-key($roles, $name) {
+    @error "Unknown type role `#{$name}`. Expected one of #{map.keys($roles)}.";
+  }
+  @each $property, $value in map.get($roles, $name) {
+    #{$property}: $value;
+  }
+}

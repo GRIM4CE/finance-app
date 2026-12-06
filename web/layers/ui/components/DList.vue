@@ -4,7 +4,7 @@
   </ul>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
   .list {
     margin: 0;
     padding: 0;

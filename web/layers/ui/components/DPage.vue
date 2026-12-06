@@ -11,7 +11,7 @@
   </component>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
   .page {
     width: 100%;
     margin-inline: auto;
@@ -21,8 +21,5 @@
     padding-left: max(var(--page-pad-x), env(safe-area-inset-left));
   }
 
-  .measure-content { max-width: var(--content-max); }
-  .measure-reading { max-width: var(--reading-max); }
-  .measure-dense { max-width: var(--dense-max); }
-  .measure-shell { max-width: var(--shell-max); }
+  @include layout.measures;
 </style>

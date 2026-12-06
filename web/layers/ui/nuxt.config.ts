@@ -1,7 +1,49 @@
+import { readFileSync } from "node:fs"
 import { fileURLToPath } from "node:url"
+import type { Plugin } from "vite"
+
+const styles = fileURLToPath(new URL("./assets/styles", import.meta.url))
+
+// Every component style block gets the mixins, namespaced. They emit no CSS
+// until included. The global sheet imports what it needs itself.
+const mixins = [
+  `@use "${styles}/typography/roles" as type;`,
+  `@use "${styles}/mixins/mq";`,
+  `@use "${styles}/mixins/interactive";`,
+  `@use "${styles}/mixins/layout";`,
+].join("\n")
+
+const icons = fileURLToPath(new URL("./icons", import.meta.url))
+
+// Icons are inlined as markup, so each is checked as it is loaded: one drawn
+// on another grid would render at the wrong scale without any error.
+const iconGrid: Plugin = {
+  name: "ui-icon-grid",
+  enforce: "pre",
+  load(id) {
+    if (!id.startsWith(icons) || !id.endsWith(".svg?raw")) return
+    const file = id.slice(0, -"?raw".length)
+    const svg = readFileSync(file, "utf8").trim()
+    if (!/<svg[^>]*\sviewBox="0 0 24 24"/.test(svg)) {
+      this.error(`${file} must have viewBox="0 0 24 24"`)
+    }
+    return `export default ${JSON.stringify(svg)}`
+  },
+}
 
 export default defineNuxtConfig({
-  css: [fileURLToPath(new URL("./assets/css/index.css", import.meta.url))],
+  css: [`${styles}/index.scss`],
+  vite: {
+    plugins: [iconGrid],
+    css: {
+      preprocessorOptions: {
+        scss: {
+          additionalData: (source: string, filename: string) =>
+            filename.startsWith(styles) ? source : `${mixins}\n${source}`,
+        },
+      },
+    },
+  },
   app: {
     head: {
       htmlAttrs: { lang: "en" },

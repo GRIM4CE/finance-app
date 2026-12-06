@@ -1,0 +1,31 @@
+@use "sass:map";
+
+// The only place a breakpoint is written. Custom properties cannot be read
+// inside @media, so widths live here as Sass values.
+$breakpoints: (
+  sm: 360px,
+  lg: 900px,
+);
+
+@function -width($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error "Unknown breakpoint `#{$name}`. Expected one of #{map.keys($breakpoints)}.";
+  }
+  @return map.get($breakpoints, $name);
+}
+
+@mixin up($name) {
+  @media (min-width: -width($name)) { @content; }
+}
+
+@mixin down($name) {
+  @media (max-width: (-width($name) - 1px)) { @content; }
+}
+
+@mixin coarse-pointer {
+  @media (pointer: coarse) { @content; }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) { @content; }
+}

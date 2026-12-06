@@ -20,7 +20,7 @@
   </section>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
   .card {
     display: flex;
     flex-direction: column;

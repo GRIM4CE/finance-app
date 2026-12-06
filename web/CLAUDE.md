@@ -11,9 +11,10 @@ every feature; vertical layers own one feature end to end.
 
 | Layer | Kind | Owns |
 | --- | --- | --- |
-| `layers/ui` | horizontal | Design tokens, base CSS, type roles, `D*` components |
+| `layers/ui` | horizontal | Design tokens, global styles, type roles, mixins, `D*` components |
 | `layers/shared` | horizontal | Auto-imported helpers (`formatMoney`) |
 | `layers/accounts` | vertical | Accounts pages, components, composables, types, `server/api` route |
+| `layers/{activity,planning,stocks,transactions,portfolio,settings}` | vertical | One placeholder page each, at `/<name>` |
 | `app/` | host | `app.vue`, layouts, the primary nav list |
 
 Rules:
@@ -28,16 +29,31 @@ Rules:
 
 ## Styling
 
-Plain CSS custom properties and scoped component styles. No Tailwind, no CSS
-framework.
+CSS custom properties for every value, SCSS (`sass-embedded`) for structure,
+scoped component styles. No Tailwind, no CSS framework. Everything lives in
+`layers/ui/assets/styles/`:
 
-- Tokens live in `layers/ui/assets/css/tokens/`: `palette.css` (the only
-  place a hex is written), `roles.css`, `typography.css`, `geometry.css`,
-  `motion.css`.
+| Folder | Holds |
+| --- | --- |
+| `tokens/` | `_palette` (the only place a hex is written), `_roles`, `_geometry`, `_motion` |
+| `typography/` | All type: `_tokens`, `_roles` (the role map and `type.role()` mixin), `_base` (element defaults and the generated `.t-*` classes) |
+| `mixins/` | `_mq` (breakpoints), `_interactive` (shared by buttons and links), `_layout` (measures). Emit no CSS until included |
+| `global/` | `_reset` and `_a11y`. Keep this small: anything with a look belongs in a `D*` component |
+
 - Components read **roles** (`--surface`, `--text-secondary`, `--danger`),
   never palette colors, and spacing from `--space-*`.
-- Font properties come from the type roles in `type.css` (`.t-h1`, `.t-small`,
-  `.t-mono` …), normally through `<DText variant tone>`.
+- Font properties come from a type role: `<DText variant tone>`, a `.t-*`
+  class, or `@include type.role(label)`. To add a role, add it to the map in
+  `typography/_roles.scss` and to `TextVariant` in `DText.vue`.
+- Media queries go through `mq`: `@include mq.up(lg)`, `mq.down(sm)`,
+  `mq.coarse-pointer`, `mq.reduced-motion`. Breakpoints are Sass values in
+  `mixins/_mq.scss` because custom properties cannot be read inside `@media`.
+- `type`, `mq`, `interactive` and `layout` are injected into every
+  `<style lang="scss">` block by `additionalData` in `layers/ui/nuxt.config.ts`;
+  no `@use` is needed in a component. Use mixins, not `@extend`, which does
+  not cross scoped style blocks.
+- There is no global `button` style and `a` only inherits. Buttons are
+  `<DButton>` (which renders a link when given `to`), text links are `<DLink>`.
 - Dark only, so the roles sit on `:root`; there is no `data-theme` switch.
 - Figtree and JetBrains Mono load from Google Fonts via a `<link>` set in
   `layers/ui/nuxt.config.ts`.

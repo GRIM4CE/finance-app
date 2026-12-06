@@ -21,7 +21,7 @@
   </li>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
   .row {
     display: flex;
     align-items: center;

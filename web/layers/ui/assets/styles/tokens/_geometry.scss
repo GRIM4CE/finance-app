@@ -1,3 +1,5 @@
+@use "../mixins/mq";
+
 /* Radii, borders, spacing and measures. Flat by default: separation is a
    hairline, not a shadow. */
 :root {
@@ -42,7 +44,7 @@
   --opacity-disabled: 0.5;
 }
 
-@media (min-width: 900px) {
+@include mq.up(lg) {
   :root {
     --page-pad-t: 28px;
     --page-pad-x: 32px;

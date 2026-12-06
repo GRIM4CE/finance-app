@@ -1,7 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="12" fill="#0b1d28"/>
-  <rect x="10" y="18" width="44" height="32" rx="4" fill="#B9FDC7"/>
-  <path d="M10 22 Q10 18 14 18 L46 18 L46 26 L10 26 Z" fill="#B9FDC7" opacity="0.6"/>
-  <rect x="38" y="32" width="16" height="8" rx="2" fill="#0b1d28"/>
-  <circle cx="46" cy="36" r="2" fill="#B9FDC7"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <clipPath id="tile"><rect width="512" height="512" rx="96"/></clipPath>
+  <g clip-path="url(#tile)">
+    <rect width="512" height="512" fill="#1b4965"/>
+    <path fill="#83dc95" d="M254.9 155.8A438 438 0 0 1 280.5 278.9A18 18 0 0 1 244.6 281.1A402 402 0 0 0 221.1 168.2A18 18 0 0 1 254.9 155.8Z"/>
+    <path fill="#83dc95" d="M240 166C334 208.2 368 113.6 376.6 73.1A21.12 21.12 0 0 0 355.2 47.6C313.8 49 199.3 47.8 240 166Z"/>
+    <path fill="#83dc95" d="M236 168C249.3 76.8 171.1 97.8 142.8 102.7A17.6 17.6 0 0 0 129.8 127.2C141.5 153.5 177.6 211.5 236 168Z"/>
+    <rect x="112" y="408" width="300" height="68" rx="34" fill="#2b74a1"/>
+    <rect x="86" y="332" width="300" height="68" rx="34" fill="#68acd7"/>
+    <rect x="118" y="256" width="300" height="68" rx="34" fill="#c3deef"/>
+  </g>
 </svg>

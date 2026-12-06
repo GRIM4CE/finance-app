@@ -9,7 +9,7 @@
   </div>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
   .empty {
     display: flex;
     flex-direction: column;
