@@ -3,9 +3,15 @@ class AccountsController < ApplicationController
 
   # GET /accounts
   def index
-    @accounts = Account.active.order(:name)
+    @accounts = Account.active.includes(:owners, :balances).order(:name)
 
-    render json: @accounts.as_json(methods: :current_balance)
+    render json: @accounts.as_json(
+      methods: [
+        :current_balance, :liability, :balance_recorded_on,
+        :balance_one_month_ago, :balance_one_year_ago
+      ],
+      include: { owners: { only: [ :id, :name ] } }
+    )
   end
 
   # GET /accounts/1

@@ -21,13 +21,14 @@ class Account < ApplicationRecord
   def liability?
     credit_card? || mortgage?
   end
+  alias_method :liability, :liability?
 
   def ledger?
     kind.in?(LEDGER_KINDS)
   end
 
   def balance_on(date)
-    snapshot = balances.where(recorded_on: ..date).order(:recorded_on).last
+    snapshot = balances.select { |b| b.recorded_on <= date }.max_by(&:recorded_on)
     base = snapshot&.amount_cents || 0
     return base unless ledger?
 
@@ -39,5 +40,17 @@ class Account < ApplicationRecord
 
   def current_balance
     balance_on(Date.current)
+  end
+
+  def balance_one_month_ago
+    balance_on(Date.current.prev_month)
+  end
+
+  def balance_one_year_ago
+    balance_on(Date.current.prev_year)
+  end
+
+  def balance_recorded_on
+    balances.map(&:recorded_on).max
   end
 end
