@@ -11,7 +11,7 @@ every feature; vertical layers own one feature end to end.
 
 | Layer | Kind | Owns |
 | --- | --- | --- |
-| `layers/ui` | horizontal | Design tokens, base CSS, type roles, `Ui*` components |
+| `layers/ui` | horizontal | Design tokens, base CSS, type roles, `D*` components |
 | `layers/shared` | horizontal | Auto-imported helpers (`formatMoney`) |
 | `layers/accounts` | vertical | Accounts pages, components, composables, types, `server/api` route |
 | `app/` | host | `app.vue`, layouts, the primary nav list |
@@ -21,7 +21,7 @@ Rules:
 - A feature layer may use `ui` and `shared`. It must not import from another
   feature layer; lift shared code into a horizontal layer instead.
 - `ui` components are presentational: props in, markup out. No fetching, no
-  feature types. Prefix `Ui`.
+  feature types. Prefix `D`.
 - New feature = new `layers/<feature>/` with its own `nuxt.config.ts`, `pages/`, `components/`
   and (if it needs the API) `server/api/`. Add its link to the nav in
   `app/layouts/default.vue`.
@@ -37,7 +37,7 @@ framework.
 - Components read **roles** (`--surface`, `--text-secondary`, `--danger`),
   never palette colors, and spacing from `--space-*`.
 - Font properties come from the type roles in `type.css` (`.t-h1`, `.t-small`,
-  `.t-mono` …), normally through `<UiText variant tone>`.
+  `.t-mono` …), normally through `<DText variant tone>`.
 - Dark only, so the roles sit on `:root`; there is no `data-theme` switch.
 - Figtree and JetBrains Mono load from Google Fonts via a `<link>` set in
   `layers/ui/nuxt.config.ts`.
@@ -50,6 +50,23 @@ framework.
   width.
 - There is no typecheck, lint or test tooling in `web/` yet. `npx nuxt build`
   is the only check available.
+
+## PWA
+
+Built with `@vite-pwa/nuxt` (Workbox `generateSW`, `registerType: autoUpdate`),
+configured under `pwa` in the root `nuxt.config.ts`. Everything lives in the
+host app.
+
+- The manifest is generated from the config and linked by `<NuxtPwaManifest />`
+  in `app/app.vue`. Icons are in `public/icons/`.
+- The worker precaches static build assets only. Pages and `/api` responses
+  carry balances and must never go into Cache Storage, so do not add a
+  `runtimeCaching` handler or a `navigateFallback` for them. There is no
+  offline page: offline, navigations fail to the browser's own error page.
+- `pwa` in `nuxt.config.ts` is typed from `.nuxt/`; run `npx nuxt prepare` if
+  the editor reports the key as unknown.
+- The worker is off in dev (`devOptions.enabled: false`). Test with
+  `npx nuxt build && npx nuxt preview`.
 
 ## Design sources
 

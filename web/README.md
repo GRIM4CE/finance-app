@@ -12,7 +12,7 @@ NUXT_API_BASE=http://localhost:3001 npm run dev
 | Path | What it is |
 |---|---|
 | `app/` | Host app: `app.vue`, layouts, primary nav |
-| `layers/ui/` | Design tokens, base styles and `Ui*` components |
+| `layers/ui/` | Design tokens, base styles and `D*` components |
 | `layers/shared/` | Shared helpers |
 | `layers/accounts/` | Accounts feature: page, components, API route |
 

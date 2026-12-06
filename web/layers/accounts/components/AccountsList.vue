@@ -20,14 +20,14 @@
 </script>
 
 <template>
-  <UiEmpty
+  <DEmpty
     v-if="accounts.length === 0"
     heading="No accounts yet"
     description="Accounts appear here once they have been added."
   />
-  <UiCard v-else flush>
-    <UiList>
-      <UiRow
+  <DCard v-else flush>
+    <DList>
+      <DRow
         v-for="account in accounts"
         :key="account.id"
         :heading="account.name"
@@ -35,6 +35,6 @@
         :value="formatMoney(account.current_balance, account.currency)"
         :value-tone="account.current_balance < 0 ? 'danger' : undefined"
       />
-    </UiList>
-  </UiCard>
+    </DList>
+  </DCard>
 </template>

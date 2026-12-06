@@ -3,8 +3,8 @@
 </script>
 
 <template>
-  <UiTopBar wordmark="Finance" :items="nav" />
-  <UiPage as="main">
+  <DTopBar wordmark="Finance" :items="nav" />
+  <DPage as="main">
     <slot />
-  </UiPage>
+  </DPage>
 </template>
