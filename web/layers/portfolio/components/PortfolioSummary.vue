@@ -72,7 +72,8 @@
     display: contents;
 
     dt { color: var(--text-tertiary); }
-    dd { margin: 0; color: var(--text-primary); text-align: right; }
+    // A shared figure width keeps the labels of every currency on one edge.
+    dd { min-width: 7.75rem; margin: 0; color: var(--text-primary); text-align: right; }
     dd.owed { color: var(--danger); }
   }
 

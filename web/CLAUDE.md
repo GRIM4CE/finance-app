@@ -12,10 +12,11 @@ every feature; vertical layers own one feature end to end.
 | Layer | Kind | Owns |
 | --- | --- | --- |
 | `layers/ui` | horizontal | Design tokens, global styles, type roles, mixins, `D*` components |
-| `layers/shared` | horizontal | Auto-imported helpers (`formatMoney`, `formatSignedMoney`, `formatPercent`, `formatDate`) |
+| `layers/shared` | horizontal | Auto-imported helpers (`formatMoney`, `formatSignedMoney`, `formatPercent`, `formatDate`, `formatDay`, `formatMonth`) |
 | `layers/accounts` | vertical | Accounts pages, components, composables, types, `server/api` route |
 | `layers/portfolio` | vertical | `/portfolio`: net worth and accounts grouped by owner. Its `server/api/portfolio` route shapes Rails' `/accounts` for the page |
-| `layers/{activity,planning,stocks,transactions,settings}` | vertical | One placeholder page each, at `/<name>` |
+| `layers/transactions` | vertical | `/transactions`: one month of entries with account and category filters. Its `server/api/transactions` route groups Rails' `/entries?month=…` by day and totals the month |
+| `layers/{activity,planning,stocks,settings}` | vertical | One placeholder page each, at `/<name>` |
 | `app/` | host | `app.vue`, layouts, the primary nav list |
 
 Rules:
@@ -27,6 +28,13 @@ Rules:
 - New feature = new `layers/<feature>/` with its own `nuxt.config.ts`, `pages/`, `components/`
   and (if it needs the API) `server/api/`. Add its link to the nav in
   `app/layouts/default.vue`.
+- **A gap in the Rails API is a blocker, not something to work around.** A
+  server route may arrange what Rails returns for one page (grouping, totals,
+  labels). It must not make up for what Rails does not do: no fetching a whole
+  table to filter, paginate or join it in Nitro, and no re-implementing a model
+  rule. When a page needs data the API does not return in the right shape or
+  volume, stop, list the API changes needed, and wait. The owner writes the
+  Rails side themselves.
 
 ## Styling
 
@@ -65,6 +73,9 @@ scoped component styles. No Tailwind, no CSS framework. Everything lives in
   shipped Tailwind styling, where the two differ (see the table below).
 - Page column is the `dense` measure (768px), which is also the old app's
   width.
+- Radii are much tighter than the design system's (card and modal 6px,
+  panel 5px, field and control 4px, focus 2px); `ledger` read as too bubbly.
+  Pills stay fully round.
 - There is no typecheck, lint or test tooling in `web/` yet. `npx nuxt build`
   is the only check available.
 

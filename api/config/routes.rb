@@ -2,7 +2,9 @@ Rails.application.routes.draw do
   resources :imports
   resources :balances
   resources :payees
-  resources :entries
+  resources :entries do
+    get :months, on: :collection
+  end
   resources :categories
   resources :users
   resources :accounts

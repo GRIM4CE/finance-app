@@ -31,9 +31,9 @@
           :value-caption="caption(account)"
           :value-caption-tone="account.stale ? 'warning' : undefined"
         >
-          <template #foot>
-            <DDelta label="1M" v-bind="deltaProps(account.month, account.currency)" />
-            <DDelta label="1Y" v-bind="deltaProps(account.year, account.currency)" />
+          <template #cells>
+            <DDelta stacked label="1M" v-bind="deltaProps(account.month, account.currency)" />
+            <DDelta stacked label="1Y" v-bind="deltaProps(account.year, account.currency)" />
           </template>
         </DRow>
       </DList>

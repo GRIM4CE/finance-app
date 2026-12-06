@@ -5,3 +5,6 @@
 
 .env*
 !.env.example
+
+# Playwright MCP screenshots and page snapshots (they contain balances)
+.playwright-mcp/

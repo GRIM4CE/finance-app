@@ -2,7 +2,6 @@
   import type { NavItem } from "~~/layers/ui/components/DTopBar.vue"
 
   const nav: NavItem[] = [
-    { label: "Overview", to: "/" },
     { label: "Activity", to: "/activity" },
     { label: "Planning", to: "/planning" },
     { label: "Stocks", to: "/stocks" },

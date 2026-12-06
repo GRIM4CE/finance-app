@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  /** The `foot` slot is a full-width line under the row. */
+  /** The `cells` slot holds extra columns: beside the figures on wide screens, on a line of their own below. */
   defineProps<{
     heading: string
     meta?: string
@@ -11,18 +11,18 @@
 </script>
 
 <template>
-  <li class="row">
+  <li class="row" :class="{ columns: $slots.cells }">
     <div class="main">
       <span class="title t-body-strong">{{ heading }}</span>
       <span v-if="meta" class="meta t-small">{{ meta }}</span>
     </div>
+    <div v-if="$slots.cells" class="cells"><slot name="cells" /></div>
     <div v-if="value" class="figures">
       <span class="value t-mono" :class="valueTone && `tone-${valueTone}`">{{ value }}</span>
       <span v-if="valueCaption" class="caption t-small" :class="valueCaptionTone && `tone-${valueCaptionTone}`">
         {{ valueCaption }}
       </span>
     </div>
-    <div v-if="$slots.foot" class="foot"><slot name="foot" /></div>
   </li>
 </template>
 
@@ -30,8 +30,8 @@
   .row {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-4) var(--space-6);
+    align-items: baseline;
+    gap: var(--space-4) var(--space-8);
     padding: var(--space-6) var(--space-9);
     border-bottom: var(--border-hairline) solid var(--hairline);
   }
@@ -46,12 +46,17 @@
     min-width: 0;
   }
 
-  .foot {
+  .cells {
     display: flex;
     flex: 0 0 100%;
-    flex-wrap: wrap;
+    order: 1;
     justify-content: flex-end;
-    gap: var(--space-1) var(--space-8);
+    gap: var(--space-8);
+
+    @include mq.up(lg) {
+      flex: none;
+      order: 0;
+    }
   }
 
   .title,
@@ -71,6 +76,9 @@
     align-items: flex-end;
     gap: var(--space-1);
   }
+
+  // Wide enough for a seven-figure amount, so the cells beside it line up from row to row.
+  .columns .figures { min-width: 7.75rem; }
 
   .value { color: var(--text-primary); }
   .caption { color: var(--text-tertiary); white-space: nowrap; }

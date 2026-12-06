@@ -3,9 +3,26 @@ class EntriesController < ApplicationController
 
   # GET /entries
   def index
-    @entries = Entry.all
+    @entries = Entry.includes(:account, :category, :payee).order(occurred_on: :desc, id: :desc)
+    @entries = @entries.in_month(params[:month]) if params[:month].present?
+    @entries = @entries.where(account_id: params[:account_id]) if params[:account_id].present?
+    @entries = @entries.where(category_id: params[:category_id]) if params[:category_id].present?
+    @entries = @entries.uncategorized if params[:uncategorized].present?
 
-    render json: @entries
+    render json: @entries.as_json(
+      include: {
+        account: { only: [ :id, :name, :currency ] },
+        category: { only: [ :id, :name, :kind ] },
+        payee: { only: [ :id, :name ] }
+      }
+    )
+  end
+
+  # GET /entries/months
+  def months
+    months = Entry.distinct.pluck(Arel.sql("to_char(occurred_on, 'YYYY-MM')"))
+
+    render json: months.sort
   end
 
   # GET /entries/1
