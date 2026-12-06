@@ -1,13 +1,13 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  name: MyString
-  kind: MyString
-  institution: MyString
-  currency: MyString
+  name: Checking
+  kind: checking
+  institution: Schwab
+  currency: USD
 
 two:
-  name: MyString
-  kind: MyString
-  institution: MyString
-  currency: MyString
+  name: Brokerage
+  kind: brokerage
+  institution: Fidelity
+  currency: USD

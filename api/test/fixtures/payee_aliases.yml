@@ -2,8 +2,8 @@
 
 one:
   payee: one
-  pattern: MyString
+  pattern: GROCER
 
 two:
   payee: two
-  pattern: MyString
+  pattern: EMPLOYER

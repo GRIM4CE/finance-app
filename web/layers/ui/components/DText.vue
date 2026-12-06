@@ -2,7 +2,7 @@
   export type TextVariant =
     | "display" | "h1" | "h2" | "h3" | "h4" | "wordmark"
     | "body" | "body-strong" | "label" | "small" | "small-strong"
-    | "caption" | "eyebrow" | "figure" | "figure-lg" | "mono"
+    | "caption" | "eyebrow" | "figure" | "figure-lg" | "mono" | "mono-sm"
 
   export type TextTone =
     | "primary" | "secondary" | "tertiary" | "accent"

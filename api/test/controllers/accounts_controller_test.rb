@@ -10,6 +10,19 @@ class AccountsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test "index includes owners, liability and balance figures" do
+    get accounts_url, as: :json
+
+    account = response.parsed_body.find { |a| a["id"] == @account.id }
+
+    assert_equal [ { "id" => users(:one).id, "name" => "Jon" } ], account["owners"]
+    assert_equal false, account["liability"]
+    assert_equal 1, account["current_balance"]
+    assert_equal "2026-12-05", account["balance_recorded_on"]
+    assert_includes account.keys, "balance_one_month_ago"
+    assert_includes account.keys, "balance_one_year_ago"
+  end
+
   test "should create account" do
     assert_difference("Account.count") do
       post accounts_url, params: { account: { currency: @account.currency, institution: @account.institution, kind: @account.kind, name: @account.name } }, as: :json

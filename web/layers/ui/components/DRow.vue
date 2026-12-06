@@ -1,10 +1,12 @@
 <script setup lang="ts">
+  /** The `foot` slot is a full-width line under the row. */
   defineProps<{
     heading: string
     meta?: string
     value?: string
     valueTone?: "success" | "warning" | "danger"
     valueCaption?: string
+    valueCaptionTone?: "warning"
   }>()
 </script>
 
@@ -16,16 +18,20 @@
     </div>
     <div v-if="value" class="figures">
       <span class="value t-mono" :class="valueTone && `tone-${valueTone}`">{{ value }}</span>
-      <span v-if="valueCaption" class="caption t-small">{{ valueCaption }}</span>
+      <span v-if="valueCaption" class="caption t-small" :class="valueCaptionTone && `tone-${valueCaptionTone}`">
+        {{ valueCaption }}
+      </span>
     </div>
+    <div v-if="$slots.foot" class="foot"><slot name="foot" /></div>
   </li>
 </template>
 
 <style scoped lang="scss">
   .row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-6);
+    gap: var(--space-4) var(--space-6);
     padding: var(--space-6) var(--space-9);
     border-bottom: var(--border-hairline) solid var(--hairline);
   }
@@ -38,6 +44,14 @@
     flex-direction: column;
     gap: var(--space-1);
     min-width: 0;
+  }
+
+  .foot {
+    display: flex;
+    flex: 0 0 100%;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-1) var(--space-8);
   }
 
   .title,

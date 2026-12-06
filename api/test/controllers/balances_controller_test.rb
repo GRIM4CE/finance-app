@@ -12,7 +12,7 @@ class BalancesControllerTest < ActionDispatch::IntegrationTest
 
   test "should create balance" do
     assert_difference("Balance.count") do
-      post balances_url, params: { balance: { account_id: @balance.account_id, amount_cents: @balance.amount_cents, recorded_on: @balance.recorded_on } }, as: :json
+      post balances_url, params: { balance: { account_id: @balance.account_id, amount_cents: @balance.amount_cents, recorded_on: @balance.recorded_on.next_day } }, as: :json
     end
 
     assert_response :created

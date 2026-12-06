@@ -12,7 +12,7 @@ class EntriesControllerTest < ActionDispatch::IntegrationTest
 
   test "should create entry" do
     assert_difference("Entry.count") do
-      post entries_url, params: { entry: { account_id: @entry.account_id, amount_cents: @entry.amount_cents, category_id: @entry.category_id, description: @entry.description, external_id: @entry.external_id, occurred_on: @entry.occurred_on } }, as: :json
+      post entries_url, params: { entry: { account_id: @entry.account_id, amount_cents: @entry.amount_cents, category_id: @entry.category_id, description: @entry.description, external_id: "new-entry", occurred_on: @entry.occurred_on } }, as: :json
     end
 
     assert_response :created

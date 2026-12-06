@@ -24,6 +24,7 @@ $roles: (
   figure: map.merge($-figure, (font-size: var(--text-heading), font-weight: var(--weight-medium), letter-spacing: var(--tracking-action))),
   figure-lg: map.merge($-figure, (font-size: var(--text-title), font-weight: var(--weight-medium), letter-spacing: var(--tracking-display))),
   mono: map.merge($-figure, (font-size: var(--text-body-sm), font-weight: var(--weight-medium))),
+  mono-sm: map.merge($-figure, (font-size: var(--text-small), font-weight: var(--weight-body))),
 );
 
 @mixin role($name) {

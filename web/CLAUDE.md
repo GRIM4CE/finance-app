@@ -12,9 +12,10 @@ every feature; vertical layers own one feature end to end.
 | Layer | Kind | Owns |
 | --- | --- | --- |
 | `layers/ui` | horizontal | Design tokens, global styles, type roles, mixins, `D*` components |
-| `layers/shared` | horizontal | Auto-imported helpers (`formatMoney`) |
+| `layers/shared` | horizontal | Auto-imported helpers (`formatMoney`, `formatSignedMoney`, `formatPercent`, `formatDate`) |
 | `layers/accounts` | vertical | Accounts pages, components, composables, types, `server/api` route |
-| `layers/{activity,planning,stocks,transactions,portfolio,settings}` | vertical | One placeholder page each, at `/<name>` |
+| `layers/portfolio` | vertical | `/portfolio`: net worth and accounts grouped by owner. Its `server/api/portfolio` route shapes Rails' `/accounts` for the page |
+| `layers/{activity,planning,stocks,transactions,settings}` | vertical | One placeholder page each, at `/<name>` |
 | `app/` | host | `app.vue`, layouts, the primary nav list |
 
 Rules:

@@ -4,10 +4,10 @@ one:
   account: one
   parser: MyString
   filename: MyString
-  checksum: MyString
+  checksum: checksum-one
 
 two:
   account: two
   parser: MyString
   filename: MyString
-  checksum: MyString
+  checksum: checksum-two

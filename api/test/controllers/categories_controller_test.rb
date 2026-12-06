@@ -12,7 +12,7 @@ class CategoriesControllerTest < ActionDispatch::IntegrationTest
 
   test "should create category" do
     assert_difference("Category.count") do
-      post categories_url, params: { category: { kind: @category.kind, name: @category.name } }, as: :json
+      post categories_url, params: { category: { kind: @category.kind, name: "New category" } }, as: :json
     end
 
     assert_response :created

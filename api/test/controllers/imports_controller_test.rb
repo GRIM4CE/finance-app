@@ -12,7 +12,7 @@ class ImportsControllerTest < ActionDispatch::IntegrationTest
 
   test "should create import" do
     assert_difference("Import.count") do
-      post imports_url, params: { import: { account_id: @import.account_id, checksum: @import.checksum, filename: @import.filename, parser: @import.parser } }, as: :json
+      post imports_url, params: { import: { account_id: @import.account_id, checksum: "new-checksum", filename: @import.filename, parser: @import.parser } }, as: :json
     end
 
     assert_response :created

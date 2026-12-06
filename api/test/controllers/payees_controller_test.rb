@@ -12,7 +12,7 @@ class PayeesControllerTest < ActionDispatch::IntegrationTest
 
   test "should create payee" do
     assert_difference("Payee.count") do
-      post payees_url, params: { payee: { name: @payee.name } }, as: :json
+      post payees_url, params: { payee: { name: "New payee" } }, as: :json
     end
 
     assert_response :created
