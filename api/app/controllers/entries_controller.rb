@@ -61,7 +61,7 @@ class EntriesController < ApplicationController
   # PATCH/PUT /entries/1
   def update
     if @entry.update(entry_params)
-      render json: @entry
+      render json: entry_json(@entry)
     else
       render json: @entry.errors, status: :unprocessable_content
     end

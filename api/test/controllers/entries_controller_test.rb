@@ -174,6 +174,16 @@ class EntriesControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test "update changes the category and payee and returns them nested" do
+    patch entry_url(@entry), params: { entry: { category_id: categories(:two).id, payee_id: payees(:one).id } }, as: :json
+
+    assert_response :success
+    entry = response.parsed_body
+    assert_equal({ "id" => categories(:two).id, "name" => "Salary", "kind" => "income" }, entry["category"])
+    assert_equal({ "id" => payees(:one).id, "name" => "Grocer" }, entry["payee"])
+    assert_equal payees(:one), @entry.reload.payee
+  end
+
   test "should destroy entry" do
     assert_difference("Entry.count", -1) do
       delete entry_url(@entry), as: :json
