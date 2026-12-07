@@ -1,0 +1,73 @@
+#!/usr/bin/env ruby
+require "json"
+require "prism"
+
+ROOT = File.expand_path("..", __dir__)
+BASELINE = File.join(ROOT, ".comment-baseline.json")
+SOURCES = /\.(rb|rake|ru)\z|(\A|\/)(Gemfile|Rakefile)\z/
+GENERATED = /\Adb\/(\w+_)?schema\.rb\z/
+DIRECTIVE = /\A#(!|\s*-\*-|\s*(frozen_string_literal|encoding|coding|warn_indent|shareable_constant_value|typed)\s*:|\s*rubocop\s*:\s*(disable|enable|todo)|\s*:(nodoc|nocov|stopdoc|startdoc):|\s*steep:ignore|\s*brakeman:ignore)/
+
+def ruby?(file)
+  return true if file.match?(SOURCES)
+  file.start_with?("bin/") && File.open(File.join(ROOT, file)) { |io| io.gets.to_s.match?(/\A#!.*ruby/) }
+end
+
+def source_files
+  listed = IO.popen([ "git", "ls-files", "-co", "--exclude-standard" ], chdir: ROOT, &:read)
+  listed.split("\n").select { |file| File.file?(File.join(ROOT, file)) && !file.match?(GENERATED) && ruby?(file) }.sort
+end
+
+def comments_in(file)
+  Prism.parse_comments(File.read(File.join(ROOT, file)))
+    .map { |comment| { line: comment.location.start_line, text: comment.location.slice.lines.first.to_s.chomp } }
+    .reject { |comment| comment[:text].match?(DIRECTIVE) }
+end
+
+def read_baseline
+  File.exist?(BASELINE) ? JSON.parse(File.read(BASELINE)) : {}
+end
+
+def write_baseline(counts)
+  kept = counts.select { |_, count| count.positive? }.sort.to_h
+  File.write(BASELINE, "#{JSON.pretty_generate(kept)}\n")
+end
+
+mode, *paths = ARGV
+baseline = read_baseline
+current = source_files.to_h { |file| [ file, comments_in(file) ] }
+total = current.values.sum(&:size)
+
+case mode
+when "--update"
+  write_baseline(baseline.to_h { |file, allowed| [ file, [ allowed, current.fetch(file, []).size ].min ] })
+  puts "comment-ratchet: baseline lowered where counts fell (#{total} comments in api/)."
+when "--accept"
+  abort "comment-ratchet: --accept needs the files to accept, relative to api/." if paths.empty?
+  paths.each do |file|
+    abort "comment-ratchet: #{file} is not a Ruby source file under api/." unless current.key?(file)
+    baseline[file] = current[file].size
+  end
+  write_baseline(baseline)
+  puts "comment-ratchet: accepted #{paths.join(", ")}."
+when nil
+  risen = current.select { |file, comments| comments.size > baseline.fetch(file, 0) }
+  fallen = baseline.select { |file, allowed| current.fetch(file, []).size < allowed }
+
+  risen.each do |file, comments|
+    warn "#{file}: #{comments.size} comments, #{baseline.fetch(file, 0)} allowed"
+    comments.each { |comment| warn "  #{file}:#{comment[:line]}  #{comment[:text]}" }
+  end
+  fallen.each do |file, allowed|
+    warn "#{file}: #{current.fetch(file, []).size} comments, baseline still says #{allowed}"
+  end
+  if risen.any?
+    warn "\ncomment-ratchet: comments were added. Remove them; a reason worth keeping goes in docs/adr/."
+    warn "Rails-generated boilerplate may be kept with: bin/comment-ratchet --accept <file>"
+  end
+  warn "\ncomment-ratchet: the baseline is out of date. Run: bin/comment-ratchet --update" if fallen.any?
+  exit 1 if risen.any? || fallen.any?
+  puts "comment-ratchet: ok (#{total} comments in api/, none above baseline)."
+else
+  abort "usage: bin/comment-ratchet [--update | --accept <file>...]"
+end

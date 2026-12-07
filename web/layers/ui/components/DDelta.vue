@@ -1,9 +1,4 @@
 <script setup lang="ts">
-  /**
-   * A change over a period: an optional label, the amount, and an optional percentage.
-   * `stacked` puts the amount over the label and percentage, at a fixed width so a list of them forms a column.
-   * `stacked="lg"` stacks on wide screens only and stays on one line below that.
-   */
   defineProps<{
     stacked?: boolean | "lg"
     label?: string

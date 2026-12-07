@@ -1,7 +1,6 @@
 <script setup lang="ts">
   import type { RouteLocationRaw } from "vue-router"
 
-  /** With `to`, renders a link that looks like a button; `type` and `disabled` then do not apply. */
   const { variant = "primary", type = "button" } = defineProps<{
     variant?: "primary" | "ghost"
     to?: RouteLocationRaw
@@ -31,7 +30,6 @@
       background-color var(--duration-base) var(--ease-standard),
       border-color var(--duration-base) var(--ease-standard);
 
-    // The global ring squares its corners; a pill keeps its own.
     &:focus-visible { border-radius: var(--radius-pill); }
 
     &:disabled {

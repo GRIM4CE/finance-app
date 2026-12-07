@@ -10,7 +10,6 @@
 
   const { data: transactions, error } = await useTransactions(query)
 
-  /** A filter bound to one query parameter; choosing "all" removes it from the URL. */
   function filter(name: "account" | "category") {
     return computed({
       get: () => query.value[name] ?? "",

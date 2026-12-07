@@ -1,7 +1,6 @@
 <script setup lang="ts">
   import type { IconName } from "../icons"
 
-  /** With `icon`, the link shows the icon alone and `label` becomes its accessible name. */
   export type NavItem = { label: string; to: string; icon?: IconName }
 
   const { measure = "dense" } = defineProps<{
@@ -10,7 +9,6 @@
     measure?: "content" | "reading" | "dense" | "shell"
   }>()
 
-  // A link stays current on its subpages, such as Activity on /activity/income.
   const route = useRoute()
   const isCurrent = (to: string) => route.path === to || route.path.startsWith(`${to}/`)
 </script>
@@ -67,7 +65,6 @@
     flex: none;
     white-space: nowrap;
 
-    // The label always takes the width of its bold form, so making a link current moves nothing.
     .label {
       display: inline-flex;
       flex-direction: column;

@@ -2,7 +2,6 @@ alex = User.find_by!(email: "alex@example.com")
 sam = User.find_by!(email: "sam@example.com")
 joint = [ alex, sam ]
 
-# name, kind, subtype, currency, institution, owners, archived (epoch ms)
 rows = [
   [ "Everyday Checking", "checking", nil, "USD", "Example Bank", [ alex ] ],
   [ "Everyday Checking", "checking", nil, "USD", "Example Bank", [ sam ] ],

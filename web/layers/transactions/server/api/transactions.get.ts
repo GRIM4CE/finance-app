@@ -10,7 +10,6 @@ export default defineEventHandler(async (event) => {
   const requested = one(query.month)
   const category = one(query.category)
 
-  // The page opens on the latest month with entries when none, or a malformed one, is asked for.
   const [months, accounts] = await Promise.all([
     rails<string[]>("/entries/months"),
     rails<ApiAccountName[]>("/accounts"),
@@ -24,7 +23,6 @@ export default defineEventHandler(async (event) => {
     uncategorized: category === UNCATEGORIZED ? "true" : undefined,
   }
 
-  // Rails totals one currency at a time, so the month is asked for once per currency in use.
   const [year, monthNumber] = month.split("-").map(Number) as [number, number]
   const range = { from: `${month}-01`, to: `${month}-${new Date(Date.UTC(year, monthNumber, 0)).getUTCDate()}` }
   const currencies = [...new Set(accounts.map((account) => account.currency))].sort()

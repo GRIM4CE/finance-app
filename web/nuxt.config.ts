@@ -40,10 +40,7 @@ export default defineNuxtConfig({
       ],
     },
     generateSW: {
-      // Static build assets only. Pages and /api responses carry balances and
-      // must never be written to Cache Storage.
       globPatterns: ["**/*.{js,css,ico,png,svg,woff2}"],
-      // Pages are server-rendered, so there is no app shell to fall back to.
       navigateFallback: null,
     },
     devOptions: { enabled: false },

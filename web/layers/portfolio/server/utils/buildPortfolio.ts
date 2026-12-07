@@ -2,7 +2,6 @@ import { isStaleBalance } from "~~/layers/shared/server/utils/balances"
 import type { Change, CurrencyTotal } from "~~/layers/shared/types/money"
 import type { CurrencyAmount, Portfolio, PortfolioAccount, PortfolioGroup } from "../../types/portfolio"
 
-/** One account as `GET /accounts` returns it. Balances are signed: a liability is negative. */
 export type ApiAccount = {
   id: number
   name: string
@@ -44,7 +43,6 @@ function balanceChange(now: number, before: number): Change {
   return { amount, percent: before === 0 ? null : amount / Math.abs(before) }
 }
 
-/** Currencies with the most accounts first, so the main currency leads every list. */
 function currencyOrder(accounts: ApiAccount[]): string[] {
   const counts = new Map<string, number>()
   for (const account of accounts) counts.set(account.currency, (counts.get(account.currency) ?? 0) + 1)
@@ -92,7 +90,6 @@ function toAccount(account: ApiAccount, today: Date): PortfolioAccount {
   }
 }
 
-/** Arranges the accounts for the Portfolio page: totals per currency, then one group per owner with joint accounts last. */
 export function buildPortfolio(accounts: ApiAccount[], today: Date): Portfolio {
   const currencies = currencyOrder(accounts)
   const inCurrency = (list: ApiAccount[], currency: string) => list.filter((account) => account.currency === currency)

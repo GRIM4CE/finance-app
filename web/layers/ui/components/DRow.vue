@@ -1,9 +1,4 @@
 <script setup lang="ts">
-  /**
-   * The `cells` slot holds extra columns: beside the figures on wide screens, on a line of their own below.
-   * `bar` is a fraction from 0 to 1, drawn as a thin bar under the row so a list can be compared at a glance.
-   * `compact` suits a single short cell: on small screens it sits under the value instead of on a line of its own.
-   */
   defineProps<{
     heading: string
     meta?: string
@@ -68,7 +63,6 @@
     }
   }
 
-  // The row's text already gives the figure, so the bar is decoration for the eye only.
   .bar {
     flex: 0 0 100%;
     order: 2;
@@ -117,7 +111,6 @@
     gap: var(--space-1);
   }
 
-  // Wide enough for a seven-figure amount, so the cells beside it line up from row to row.
   .columns .figures { min-width: 7.75rem; }
 
   .value { color: var(--text-primary); }

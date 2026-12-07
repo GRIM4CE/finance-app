@@ -1,4 +1,3 @@
-/* Roles: what components reference. Never a palette color in a component. */
 :root {
   color-scheme: dark;
 
@@ -21,8 +20,6 @@
   --tint: var(--color-yale-700);
   --tint-fill: rgba(27, 72, 101, 0.5);
 
-  /* Status carries direction: green is income and gain, caramel is caution,
-     coral is loss and liability, violet is generated commentary. */
   --success: var(--color-tea-green-s20);
   --success-fill: rgba(131, 220, 149, 0.12);
   --warning: var(--color-light-caramel);
@@ -43,10 +40,6 @@
   --selection: rgba(104, 172, 215, 0.3);
   --scrim: rgb(11 29 40 / 0.7);
 
-  /* Chart series. A category always takes the series of its id (see SERIES_COUNT
-     in the activity layer), so its colour is the same in every period and view.
-     `none` is for entries with no category; `other` for the small parts a chart
-     folds together. */
   --series-1: var(--color-chart-blue);
   --series-2: var(--color-chart-orange);
   --series-3: var(--color-chart-aqua);

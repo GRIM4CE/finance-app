@@ -1,7 +1,5 @@
 @use "sass:map";
 
-// The only place a breakpoint is written. Custom properties cannot be read
-// inside @media, so widths live here as Sass values.
 $breakpoints: (
   sm: 360px,
   lg: 900px,

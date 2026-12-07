@@ -5,9 +5,7 @@
     heading: string
     rows: ActivityRow[]
     currency: string
-    /** Names the earlier period each row is compared with, e.g. "2025". */
     comparedWith?: string
-    /** True for spending, where a fall is the good direction. */
     lowerIsBetter?: boolean
   }>()
 </script>
@@ -16,7 +14,6 @@
   <DStack as="section" :gap="3">
     <div class="heading">
       <DText as="h2" variant="eyebrow" tone="secondary">{{ heading }}</DText>
-      <!-- Always present, so the heading is the same height when there is nothing to compare with. -->
       <DText variant="caption" tone="tertiary">{{ comparedWith ? `Change vs ${comparedWith}` : "\u00a0" }}</DText>
     </div>
     <DCard flush>

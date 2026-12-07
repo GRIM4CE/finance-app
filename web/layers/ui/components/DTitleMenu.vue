@@ -1,12 +1,7 @@
 <script setup lang="ts">
   import type { RouteLocationRaw } from "vue-router"
 
-  /**
-   * A page title that opens a list of the section's pages. Closed, it reads as a plain title.
-   * The list floats over the page, so opening it and changing page move nothing.
-   */
   defineProps<{
-    /** Names the section for assistive tech, e.g. "Activity". */
     label: string
     title: string
     items: { label: string; description?: string; value?: string; to: RouteLocationRaw; current: boolean }[]

@@ -1,6 +1,3 @@
-# Made-up entries for the demo data set: six months of activity ending today.
-# Safe to re-run: every entry has a fixed external_id.
-
 rng = Random.new(42)
 
 alex = User.find_by!(email: "alex@example.com")
@@ -20,7 +17,6 @@ card = find_account.("Rewards Card", [ alex, sam ])
 savings = find_account.("Emergency Fund", [ alex, sam ])
 brokerage = find_account.("Brokerage", [ alex ])
 
-# Payee name => [ category, raw descriptions as a bank would print them ]
 payees = {
   "Corner Grocer" => [ "Groceries", [ "CORNER GROCER #102 SPRINGFIELD", "CORNER GROCER #117" ] ],
   "Green Basket Market" => [ "Groceries", [ "GREEN BASKET MKT 0042" ] ],
@@ -72,24 +68,20 @@ Entry.transaction do
   6.times do |i|
     month = first_month >> i
 
-    # Paychecks, twice a month
     add.(alex_checking, month + 14, 285_000, "Acme Payroll")
     add.(alex_checking, month.end_of_month, 285_000, "Acme Payroll")
     add.(sam_checking, month + 14, 240_000, "Brightside Payroll")
     add.(sam_checking, month.end_of_month, 240_000, "Brightside Payroll")
 
-    # Each person moves money into the joint account
     [ alex_checking, sam_checking ].each do |checking|
       add.(checking, month + 15, -190_000, "Account Transfer")
       add.(joint_checking, month + 15, 190_000, "Account Transfer")
     end
 
-    # Bills paid from the joint account
     add.(joint_checking, month, -182_500, "Example Lending")
     add.(joint_checking, month + 9, -rng.rand(9_000..16_000), "Northside Power")
     add.(joint_checking, month + 11, -7_500, "Fiberline Internet")
 
-    # Subscriptions and everyday spending on the card
     add.(card, month + 4, -1_599, "Streamly")
     add.(card, month + 6, -800, "Cloud Notes")
     4.times { |week| add.(card, month + 2 + week * 7, -rng.rand(6_000..16_000), "Corner Grocer") }
@@ -101,17 +93,14 @@ Entry.transaction do
     add.(card, month + rng.rand(0..27), -rng.rand(2_500..18_000), "Harbor Outfitters")
     add.(card, month + rng.rand(0..27), -rng.rand(1_800..4_200), "Orbit Cinema")
 
-    # Paying the card: one transfer, two entries
     payment = rng.rand(95_000..115_000)
     add.(joint_checking, month + 24, -payment, "Card Payment")
     add.(card, month + 24, payment, "Card Payment")
 
-    # Interest monthly, dividends quarterly
     add.(savings, month.end_of_month, rng.rand(2_500..4_000), "Interest Paid")
     add.(brokerage, month + 20, rng.rand(4_000..9_000), "Index Fund Dividend") if (month.month % 3).zero?
   end
 
-  # A refund: a positive amount in a spending category
   add.(card, first_month + 40, 4_599, "Harbor Outfitters")
 end
 

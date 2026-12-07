@@ -24,7 +24,6 @@
         </div>
       </dl>
     </div>
-    <!-- A fixed line, so the card is the same height whether or not there is a period to compare with. -->
     <div class="compare">
       <DDelta
         v-if="activity.comparison"

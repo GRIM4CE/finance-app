@@ -1,7 +1,6 @@
 <script setup lang="ts">
   import type { RouteLocationRaw } from "vue-router"
 
-  /** A row of mutually exclusive views, each a link, in one outlined group. The current one is tinted. */
   defineProps<{
     label: string
     items: { label: string; to: RouteLocationRaw; current: boolean }[]

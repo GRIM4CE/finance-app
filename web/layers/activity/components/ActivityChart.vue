@@ -41,8 +41,6 @@
     gap: var(--space-8) var(--space-10);
   }
 
-  // Tall enough for six rows, the most there can be, so the card keeps its height when a
-  // period or side has fewer.
   .legend {
     flex: 1 1 16rem;
     display: grid;

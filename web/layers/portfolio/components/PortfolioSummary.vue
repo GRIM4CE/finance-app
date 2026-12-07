@@ -59,7 +59,6 @@
     gap: var(--space-3);
   }
 
-  // Labels share one column and figures another, so both currencies line up.
   .sides {
     display: grid;
     grid-template-columns: auto auto;
@@ -72,7 +71,6 @@
     display: contents;
 
     dt { color: var(--text-tertiary); }
-    // A shared figure width keeps the labels of every currency on one edge.
     dd { min-width: 7.75rem; margin: 0; color: var(--text-primary); text-align: right; }
     dd.owed { color: var(--danger); }
   }

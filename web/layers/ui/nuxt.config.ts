@@ -4,8 +4,6 @@ import type { Plugin } from "vite"
 
 const styles = fileURLToPath(new URL("./assets/styles", import.meta.url))
 
-// Every component style block gets the mixins, namespaced. They emit no CSS
-// until included. The global sheet imports what it needs itself.
 const mixins = [
   `@use "${styles}/typography/roles" as type;`,
   `@use "${styles}/mixins/mq";`,
@@ -15,8 +13,6 @@ const mixins = [
 
 const icons = fileURLToPath(new URL("./icons", import.meta.url))
 
-// Icons are inlined as markup, so each is checked as it is loaded: one drawn
-// on another grid would render at the wrong scale without any error.
 const iconGrid: Plugin = {
   name: "ui-icon-grid",
   enforce: "pre",

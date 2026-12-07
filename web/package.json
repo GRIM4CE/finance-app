@@ -10,7 +10,8 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "lint:comments": "node scripts/comment-ratchet.mjs"
   },
   "dependencies": {
     "nuxt": "^4.7.1",

@@ -1,10 +1,8 @@
 <script setup lang="ts">
   import type { RouteLocationRaw } from "vue-router"
 
-  /** Steps through a sequence such as months: a label between two arrows. An arrow with no link is disabled. */
   defineProps<{
     label: string
-    /** Names the sequence for assistive tech, e.g. "Month" gives "Previous month". */
     unit: string
     previous?: RouteLocationRaw
     next?: RouteLocationRaw
@@ -30,8 +28,6 @@
     gap: var(--space-5);
   }
 
-  // An icon alone needs even padding, not a text button's wide sides. The parent
-  // class outranks DButton's own padding whichever stylesheet loads last.
   .stepper .step { padding: var(--space-3); }
 
   .label {

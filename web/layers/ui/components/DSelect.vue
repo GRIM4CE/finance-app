@@ -34,7 +34,6 @@
     line-height: var(--leading-snug);
     cursor: pointer;
 
-    // The role's size would otherwise undo the global no-zoom floor for inputs.
     @include mq.coarse-pointer { font-size: var(--text-body); }
   }
 </style>

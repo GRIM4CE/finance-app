@@ -1,6 +1,3 @@
-// What buttons and links share. Nothing here emits CSS until included.
-
-// Strips the browser's control chrome so a <button> or <a> starts as plain text.
 @mixin control-reset {
   appearance: none;
   margin: 0;

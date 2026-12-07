@@ -1,8 +1,5 @@
 @use "sass:map";
 
-// Type roles. The one place font properties are declared: components include
-// a role or use its `.t-<role>` class (usually through <DText>) instead of
-// writing sizes and weights. DText's `TextVariant` lists the same names.
 $-display: (font-family: var(--font-display), line-height: var(--leading-tight));
 $-body: (font-family: var(--font-body));
 $-figure: (font-family: var(--font-mono), line-height: var(--leading-none), font-variant-numeric: tabular-nums);

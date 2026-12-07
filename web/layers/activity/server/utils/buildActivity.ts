@@ -4,10 +4,6 @@ import type { ResolvedPeriod } from "./activityPeriod"
 
 type ApiBreakdown = { id: number | null; name: string | null; total: number }
 
-/**
- * `GET /entries/summary` for one date range, currency and kind. `spending` and `income` are both
- * positive totals; `count` and the breakdowns describe the kind that was asked for.
- */
 export type ApiSummary = {
   currency: string
   spending: number
@@ -22,15 +18,12 @@ function changeFrom(now: number, before: number): Change {
   return { amount, percent: before === 0 ? null : amount / Math.abs(before) }
 }
 
-/** How many `--series-N` colours the theme defines, in `layers/ui/assets/styles/tokens/_roles.scss`. */
 const SERIES_COUNT = 21
 
-/** A category's colour follows its id, never its size, so it is the same in every period and on both pages. */
 function seriesFor(id: number | null): Series {
   return id === null ? "none" : ((id - 1) % SERIES_COUNT) + 1
 }
 
-/** Largest first. A row that was absent in the earlier period has no change to show. */
 function rows(
   now: ApiBreakdown[],
   before: ApiBreakdown[] | undefined,
@@ -48,7 +41,6 @@ function rows(
         key: String(row.id ?? "none"),
         name: row.name ?? unnamed,
         total: row.total,
-        // A row that nets out against the total, such as a refund, has no share and draws no bar.
         share: total > 0 && row.total > 0 ? row.total / total : 0,
         bar: largest > 0 && row.total > 0 ? row.total / largest : 0,
         change: previous === undefined ? null : changeFrom(row.total, previous),
@@ -60,7 +52,6 @@ function rows(
 
 const NAMED_SLICES = 5
 
-/** The five largest categories and one slice for the rest. A row at or below zero has no slice, so fractions are of what is drawn. */
 function slices(categories: ActivityRow[]): ActivitySlice[] {
   const drawn = categories.filter((row) => row.total > 0)
   const whole = drawn.reduce((sum, row) => sum + row.total, 0)
@@ -78,7 +69,6 @@ function slices(categories: ActivityRow[]): ActivitySlice[] {
     : named
 }
 
-/** Arranges one side of a period's summary, and the earlier period's when there is one, for its page. */
 export function buildActivity(
   side: Side,
   period: ResolvedPeriod,

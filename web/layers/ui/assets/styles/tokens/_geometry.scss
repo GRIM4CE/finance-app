@@ -1,7 +1,5 @@
 @use "../mixins/mq";
 
-/* Radii, borders, spacing and measures. Flat by default: separation is a
-   hairline, not a shadow. */
 :root {
   --radius-pill: 999px;
   --radius-field: 4px;

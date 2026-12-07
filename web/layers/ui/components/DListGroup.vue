@@ -1,5 +1,4 @@
 <script setup lang="ts">
-  /** A labelled run of rows inside a <DList>. The heading stays in view while its rows scroll past. */
   defineProps<{ heading: string }>()
 </script>
 

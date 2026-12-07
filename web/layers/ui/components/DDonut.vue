@@ -1,15 +1,9 @@
 <script setup lang="ts">
-  /**
-   * A ring split into parts, for one whole seen at a glance. Fractions should sum to 1.
-   * Give it a legend: the ring alone carries no names. The default slot sits in the hole.
-   */
   const props = defineProps<{
     label: string
-    /** `series` names a `--series-*` colour of the theme. */
     segments: { key: string; label: string; fraction: number; series: number | string }[]
   }>()
 
-  // The ring's length is 100 units (pathLength), so a fraction maps straight onto it.
   const GAP = 0.7
   const arcs = computed(() => {
     let start = 0
@@ -55,7 +49,6 @@
     display: block;
     width: 100%;
     height: 100%;
-    // Start at twelve o'clock and run clockwise.
     transform: rotate(-90deg);
   }
 

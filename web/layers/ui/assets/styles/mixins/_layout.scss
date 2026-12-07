@@ -1,4 +1,3 @@
-// One `.measure-<name>` class per page measure, capped at its `--<name>-max`.
 @mixin measures {
   @each $name in (content, reading, dense, shell) {
     .measure-#{$name} { max-width: var(--#{$name}-max); }

@@ -1,6 +1,5 @@
 type Query = Record<string, string | number | boolean | undefined>
 
-/** Fetches a path from the Rails API. Every server route goes through here, so the base URL is read in one place. */
 export function rails<T>(path: string, options: { query?: Query } = {}): Promise<T> {
   const { apiBase } = useRuntimeConfig()
 

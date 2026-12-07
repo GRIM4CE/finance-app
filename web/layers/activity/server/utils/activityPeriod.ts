@@ -2,13 +2,11 @@ import type { PeriodKind } from "../../types/activity"
 
 export const PERIOD_KINDS: PeriodKind[] = ["month", "quarter", "year", "ytd", "all"]
 
-/** A run of days, both ends included, as ISO dates. `key` names it in the URL. */
 export type Span = { key: string; label: string; from: string; to: string }
 
 export type ResolvedPeriod = {
   kind: PeriodKind
   current: Span
-  /** The period to compare with: the one before, or the same days a year earlier for year to date. */
   comparison: Span | null
   previous: string | null
   next: string | null
@@ -19,7 +17,6 @@ const iso = (year: number, month: number, day: number) => `${year}-${pad(month)}
 const lastDay = (year: number, month: number) => new Date(Date.UTC(year, month, 0)).getUTCDate()
 const monthName = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric", timeZone: "UTC" })
 
-/** `month` may run past 1 to 12; it carries into the year. */
 function monthSpan(year: number, month: number): Span {
   const index = year * 12 + (month - 1)
   const y = Math.floor(index / 12)
@@ -32,7 +29,6 @@ function monthSpan(year: number, month: number): Span {
   }
 }
 
-/** `quarter` may run past 1 to 4; it carries into the year. */
 function quarterSpan(year: number, quarter: number): Span {
   const index = year * 4 + (quarter - 1)
   const y = Math.floor(index / 4)
@@ -45,11 +41,6 @@ function yearSpan(year: number): Span {
   return { key: String(year), label: String(year), from: iso(year, 1, 1), to: iso(year, 12, 31) }
 }
 
-/**
- * Turns the period chosen on the page into dates. `first` and `last` are the earliest and latest
- * months that have entries (`YYYY-MM`): a period with no key opens on the latest, and the arrows
- * stop at both ends.
- */
 export function resolvePeriod(
   kind: PeriodKind,
   key: string | undefined,

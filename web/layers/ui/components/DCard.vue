@@ -31,9 +31,6 @@
     background: var(--surface);
   }
 
-  /* Rows carry their own padding and hairlines, so the card gives up both.
-     `clip` rounds the rows' corners without making the card a scroll container,
-     which would stop a sticky group heading from following the page. */
   .flush {
     gap: 0;
     padding: 0;

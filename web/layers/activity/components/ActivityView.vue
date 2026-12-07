@@ -1,7 +1,6 @@
 <script setup lang="ts">
   import type { PeriodKind, Side } from "../types/activity"
 
-  /** The whole of an Activity subpage: Spending and Income are the same view of opposite sides. */
   const props = defineProps<{ side: Side }>()
 
   const COPY = {
@@ -34,8 +33,6 @@
 
   const { data: activity, error } = await useActivity(() => ({ side: props.side, ...period.value }))
 
-  // Each page of the section, with its total for the period on show. Switching keeps the
-  // period, so the two can be compared like for like.
   const sideItems = computed(() =>
     (["spending", "income"] as const).map((side) => {
       const current = side === props.side
@@ -58,7 +55,6 @@
     { kind: "all", label: "All time", unit: "Period" },
   ]
 
-  // Switching the kind of period drops `at`, so the new one opens on the latest data.
   const periodItems = computed(() =>
     PERIODS.map(({ kind, label }) => ({ label, to: { query: { period: kind } }, current: activity.value?.kind === kind })),
   )
