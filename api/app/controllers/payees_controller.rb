@@ -3,14 +3,18 @@ class PayeesController < ApplicationController
 
   # GET /payees
   def index
-    @payees = Payee.all
+    @payees = Payee.with_entries_count
+    @payees = @payees.named_like(params[:q]) if params[:q].present?
 
     render json: @payees
   end
 
   # GET /payees/1
   def show
-    render json: @payee
+    render json: @payee.as_json.merge(
+      aliases: @payee.payee_aliases.order(:pattern).as_json(only: [ :id, :pattern ]),
+      descriptions: @payee.description_counts.map { |description, count| { description: description, count: count } }
+    )
   end
 
   # POST /payees

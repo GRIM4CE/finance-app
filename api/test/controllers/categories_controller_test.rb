@@ -28,6 +28,25 @@ class CategoriesControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test "update saves a colour slot and index returns it" do
+    patch category_url(@category), params: { category: { color_slot: "series-3" } }, as: :json
+
+    assert_response :success
+    assert_equal "series-3", response.parsed_body["color_slot"]
+
+    get categories_url, as: :json
+
+    slots = response.parsed_body.to_h { |category| [ category["name"], category["color_slot"] ] }
+    assert_equal({ "Groceries" => "series-3", "Salary" => nil }, slots)
+  end
+
+  test "update rejects a colour slot the theme does not have" do
+    patch category_url(@category), params: { category: { color_slot: "#ff0000" } }, as: :json
+
+    assert_response :unprocessable_content
+    assert_nil @category.reload.color_slot
+  end
+
   test "should destroy category" do
     assert_difference("Category.count", -1) do
       delete category_url(@category), as: :json

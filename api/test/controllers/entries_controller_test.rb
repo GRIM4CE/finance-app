@@ -72,6 +72,7 @@ class EntriesControllerTest < ActionDispatch::IntegrationTest
   test "summary totals spending and income for a date range" do
     account = accounts(:one)
     groceries = categories(:one)
+    groceries.update!(color_slot: "series-3")
     transfer = Category.create!(name: "Transfer", kind: "transfer")
     account.entries.create!(amount_cents: -5_000, occurred_on: "2026-07-03", category: groceries)
     account.entries.create!(amount_cents: 1_000, occurred_on: "2026-07-05", category: groceries)
@@ -91,8 +92,8 @@ class EntriesControllerTest < ActionDispatch::IntegrationTest
     assert_equal 3, summary["count"]
     assert_equal(
       [
-        { "id" => groceries.id, "name" => "Groceries", "total" => 4_000 },
-        { "id" => nil, "name" => nil, "total" => 2_000 }
+        { "id" => groceries.id, "name" => "Groceries", "color_slot" => "series-3", "total" => 4_000 },
+        { "id" => nil, "name" => nil, "color_slot" => nil, "total" => 2_000 }
       ],
       summary["by_category"].sort_by { |category| -category["total"] }
     )
@@ -106,8 +107,8 @@ class EntriesControllerTest < ActionDispatch::IntegrationTest
     assert_equal 2, income["count"]
     assert_equal(
       [
-        { "id" => categories(:two).id, "name" => "Salary", "total" => 90_000 },
-        { "id" => nil, "name" => nil, "total" => 300 }
+        { "id" => categories(:two).id, "name" => "Salary", "color_slot" => nil, "total" => 90_000 },
+        { "id" => nil, "name" => nil, "color_slot" => nil, "total" => 300 }
       ],
       income["by_category"].sort_by { |category| -category["total"] }
     )

@@ -1,7 +1,9 @@
 Rails.application.routes.draw do
   resources :imports
   resources :balances
-  resources :payees
+  resources :payees do
+    resources :aliases, only: %i[ create destroy ], controller: "payee_aliases"
+  end
   resources :entries do
     get :months, on: :collection
     get :summary, on: :collection

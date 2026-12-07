@@ -27,7 +27,7 @@ class EntriesController < ApplicationController
 
     selected, sign = params[:kind] == "income" ? [ income, 1 ] : [ spending, -1 ]
 
-    by_category = selected.group("categories.id", "categories.name").sum(:amount_cents)
+    by_category = selected.group("categories.id", "categories.name", "categories.color_slot").sum(:amount_cents)
     by_account = selected.joins(:account).group("accounts.id", "accounts.name").sum(:amount_cents)
 
     render json: {
@@ -37,7 +37,9 @@ class EntriesController < ApplicationController
       income: income.sum(:amount_cents),
       currency: currency,
       count: selected.count,
-      by_category: by_category.map { |(id, name), total| { id: id, name: name, total: sign * total } },
+      by_category: by_category.map { |(id, name, color_slot), total|
+        { id: id, name: name, color_slot: color_slot, total: sign * total }
+      },
       by_account: by_account.map { |(id, name), total| { id: id, name: name, total: sign * total } }
     }
   end
