@@ -7,13 +7,7 @@ class EntriesController < ApplicationController
     @entries = @entries.in_month(params[:month]) if params[:month].present?
     @entries = filter_by_account_and_category(@entries)
 
-    render json: @entries.as_json(
-      include: {
-        account: { only: [ :id, :name, :currency ] },
-        category: { only: [ :id, :name, :kind ] },
-        payee: { only: [ :id, :name ] }
-      }
-    )
+    render json: entry_json(@entries)
   end
 
   # GET /entries/months
@@ -50,7 +44,7 @@ class EntriesController < ApplicationController
 
   # GET /entries/1
   def show
-    render json: @entry
+    render json: entry_json(@entry)
   end
 
   # POST /entries
@@ -87,6 +81,16 @@ class EntriesController < ApplicationController
     # Only allow a list of trusted parameters through.
     def entry_params
       params.expect(entry: [ :account_id, :category_id, :amount_cents, :occurred_on, :description, :payee_id, :external_id ])
+    end
+
+    def entry_json(entries)
+      entries.as_json(
+        include: {
+          account: { only: [ :id, :name, :currency ] },
+          category: { only: [ :id, :name, :kind ] },
+          payee: { only: [ :id, :name ] }
+        }
+      )
     end
 
     def filter_by_account_and_category(entries)

@@ -158,6 +158,17 @@ class EntriesControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test "show includes the account, category and payee" do
+    @entry.update!(payee: payees(:one))
+
+    get entry_url(@entry), as: :json
+
+    entry = response.parsed_body
+    assert_equal({ "id" => accounts(:one).id, "name" => "Checking", "currency" => "USD" }, entry["account"])
+    assert_equal({ "id" => categories(:one).id, "name" => "Groceries", "kind" => "spending" }, entry["category"])
+    assert_equal({ "id" => payees(:one).id, "name" => "Grocer" }, entry["payee"])
+  end
+
   test "should update entry" do
     patch entry_url(@entry), params: { entry: { account_id: @entry.account_id, amount_cents: @entry.amount_cents, category_id: @entry.category_id, description: @entry.description, external_id: @entry.external_id, occurred_on: @entry.occurred_on } }, as: :json
     assert_response :success
