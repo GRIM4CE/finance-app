@@ -1,7 +1,8 @@
 <script setup lang="ts">
-  import type { TransactionDay } from "../types/transactions"
+  import type { Transaction, TransactionDay } from "../types/transactions"
 
   defineProps<{ days: TransactionDay[] }>()
+  defineEmits<{ edit: [transaction: Transaction] }>()
 </script>
 
 <template>
@@ -15,6 +16,9 @@
           :meta="transaction.meta"
           :value="formatSignedMoney(transaction.amount, transaction.currency)"
           :value-tone="transaction.amount > 0 ? 'success' : undefined"
+          selectable
+          :select-id="`transaction-${transaction.id}`"
+          @select="$emit('edit', transaction)"
         />
       </DListGroup>
     </DList>

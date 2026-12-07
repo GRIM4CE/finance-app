@@ -9,6 +9,14 @@
       <DText as="p" variant="body" tone="secondary">Account and app preferences.</DText>
     </DStack>
 
-    <DEmpty heading="Nothing here yet" description="Settings appear here once they have been built." />
+    <DCard flush>
+      <DList>
+        <DRow
+          heading="Category colours"
+          meta="The colour each category gets on the Spending and Income charts."
+          to="/settings/categories"
+        />
+      </DList>
+    </DCard>
   </DStack>
 </template>

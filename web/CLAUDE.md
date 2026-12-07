@@ -12,12 +12,13 @@ every feature; vertical layers own one feature end to end.
 | Layer | Kind | Owns |
 | --- | --- | --- |
 | `layers/ui` | horizontal | Design tokens, global styles, type roles, mixins, `D*` components |
-| `layers/shared` | horizontal | Auto-imported helpers (`formatMoney`, `formatSignedMoney`, `formatPercent`, `formatDate`, `formatDay`, `formatMonth`, `deltaProps`), money types in `types/`, and server helpers used by more than one feature in `server/utils/` (`rails()`, which every server route uses to call the API; stale balances) |
+| `layers/shared` | horizontal | Auto-imported helpers (`formatMoney`, `formatSignedMoney`, `formatPercent`, `formatDate`, `formatDay`, `formatMonth`, `deltaProps`), money types in `types/`, and server helpers used by more than one feature in `server/utils/` (`rails()`, which every server route uses to call the API and which takes `method` and `body` for writes; `passClientErrors()` and `routeId()` for forwarding routes; `categorySeries()`, the rule for a category's chart colour; stale balances) |
 | `layers/overview` | vertical | `/`: a snippet of each other area. What is built and what is waiting on Rails is listed in `docs/plans/overview.md` |
 | `layers/portfolio` | vertical | `/portfolio`: net worth and accounts grouped by owner. Its `server/api/portfolio` route shapes Rails' `/accounts` for the page |
-| `layers/transactions` | vertical | `/transactions`: one month of entries with account and category filters. Its `server/api/transactions` route groups Rails' `/entries?month=…` by day; the month's totals come from Rails' `/entries/summary` |
-| `layers/activity` | vertical | Spending at `/activity` and Income at `/activity/income`: totals for a period, by category and by account |
-| `layers/{planning,stocks,settings}` | vertical | One placeholder page each, at `/<name>` |
+| `layers/transactions` | vertical | `/transactions`: one month of entries with account and category filters. Its `server/api/transactions` route groups Rails' `/entries?month=…` by day; the month's totals come from Rails' `/entries/summary`. A row opens `TransactionEditor` to set its pretty name (payee) and category, and optionally an alias for its bank description. `/transactions/payees` lists the pretty names; `/transactions/payees/[id]` shows one name's bank descriptions and aliases |
+| `layers/activity` | vertical | Spending at `/activity` and Income at `/activity/income`: totals for a period, by category and by account. A category is drawn in its stored `color_slot`, or in a colour derived from its id when it has none |
+| `layers/settings` | vertical | `/settings`: a list of settings pages. `/settings/categories` chooses each category's chart colour from the theme's `--series-*` slots; Rails stores the slot key, never a colour |
+| `layers/{planning,stocks}` | vertical | One placeholder page each, at `/<name>` |
 | `app/` | host | `app.vue`, layouts, the primary nav list |
 
 Rules:

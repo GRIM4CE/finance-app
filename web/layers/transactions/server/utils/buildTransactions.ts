@@ -35,17 +35,24 @@ function totalsFor(totals: ApiTotals[]): PeriodTotal[] {
     .map(({ currency, income, spending }) => ({ currency, income, spending, net: income - spending }))
 }
 
+export function toTransaction(entry: ApiEntry): Transaction {
+  return {
+    id: entry.id,
+    title: entry.payee?.name ?? entry.description ?? "No description",
+    meta: `${entry.category?.name ?? "Uncategorized"} · ${entry.account.name}`,
+    amount: entry.amount_cents,
+    currency: entry.account.currency,
+    description: entry.description,
+    payee: entry.payee ? { id: entry.payee.id, name: entry.payee.name } : null,
+    categoryId: entry.category ? String(entry.category.id) : null,
+  }
+}
+
 export function buildTransactions(sources: TransactionSources, month: string): Transactions {
   const days: TransactionDay[] = []
 
   for (const entry of sources.entries) {
-    const transaction: Transaction = {
-      id: entry.id,
-      title: entry.payee?.name ?? entry.description ?? "No description",
-      meta: `${entry.category?.name ?? "Uncategorized"} · ${entry.account.name}`,
-      amount: entry.amount_cents,
-      currency: entry.account.currency,
-    }
+    const transaction = toTransaction(entry)
 
     const day = days.at(-1)
     if (day?.date === entry.occurred_on) day.transactions.push(transaction)

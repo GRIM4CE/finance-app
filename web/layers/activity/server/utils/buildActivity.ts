@@ -2,7 +2,7 @@ import type { Change } from "~~/layers/shared/types/money"
 import type { Activity, ActivityRow, ActivitySlice, Series, Side } from "../../types/activity"
 import type { ResolvedPeriod } from "./activityPeriod"
 
-type ApiBreakdown = { id: number | null; name: string | null; total: number }
+type ApiBreakdown = { id: number | null; name: string | null; total: number; color_slot?: string | null }
 
 export type ApiSummary = {
   currency: string
@@ -18,10 +18,8 @@ function changeFrom(now: number, before: number): Change {
   return { amount, percent: before === 0 ? null : amount / Math.abs(before) }
 }
 
-const SERIES_COUNT = 21
-
-function seriesFor(id: number | null): Series {
-  return id === null ? "none" : ((id - 1) % SERIES_COUNT) + 1
+function seriesFor(row: ApiBreakdown): Series {
+  return row.id === null ? "none" : categorySeries(row.id, row.color_slot)
 }
 
 function rows(
@@ -44,7 +42,7 @@ function rows(
         share: total > 0 && row.total > 0 ? row.total / total : 0,
         bar: largest > 0 && row.total > 0 ? row.total / largest : 0,
         change: previous === undefined ? null : changeFrom(row.total, previous),
-        ...(coloured ? { series: seriesFor(row.id) } : {}),
+        ...(coloured ? { series: seriesFor(row) } : {}),
       }
     })
     .sort((a, b) => b.total - a.total)

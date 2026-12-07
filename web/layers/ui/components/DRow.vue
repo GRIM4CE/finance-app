@@ -1,4 +1,6 @@
 <script setup lang="ts">
+  import type { RouteLocationRaw } from "vue-router"
+
   defineProps<{
     heading: string
     meta?: string
@@ -8,18 +10,45 @@
     valueCaptionTone?: "warning"
     bar?: number
     compact?: boolean
+    selectable?: boolean
+    selectId?: string
+    to?: RouteLocationRaw
   }>()
+
+  defineEmits<{ select: [] }>()
+
+  const metaId = useId()
+  const valueId = useId()
 </script>
 
 <template>
-  <li class="row" :class="{ columns: $slots.cells, compact }">
+  <li class="row" :class="{ columns: $slots.cells, compact, selectable: selectable || to }">
     <div class="main">
-      <span class="title t-body-strong">{{ heading }}</span>
-      <span v-if="meta" class="meta t-small">{{ meta }}</span>
+      <NuxtLink
+        v-if="to"
+        :to="to"
+        class="title select t-body-strong"
+        :aria-describedby="[meta && metaId, value && valueId].filter(Boolean).join(' ') || undefined"
+      >
+        {{ heading }}
+      </NuxtLink>
+      <button
+        v-else-if="selectable"
+        :id="selectId"
+        type="button"
+        class="title select t-body-strong"
+        aria-haspopup="dialog"
+        :aria-describedby="[meta && metaId, value && valueId].filter(Boolean).join(' ') || undefined"
+        @click="$emit('select')"
+      >
+        {{ heading }}
+      </button>
+      <span v-else class="title t-body-strong">{{ heading }}</span>
+      <span v-if="meta" :id="metaId" class="meta t-small">{{ meta }}</span>
     </div>
     <div v-if="$slots.cells" class="cells"><slot name="cells" /></div>
     <div v-if="value" class="figures">
-      <span class="value t-mono" :class="valueTone && `tone-${valueTone}`">{{ value }}</span>
+      <span :id="valueId" class="value t-mono" :class="valueTone && `tone-${valueTone}`">{{ value }}</span>
       <span v-if="valueCaption" class="caption t-small" :class="valueCaptionTone && `tone-${valueCaptionTone}`">
         {{ valueCaption }}
       </span>
@@ -41,6 +70,34 @@
   }
 
   .row:last-child { border-bottom: none; }
+
+  .selectable {
+    position: relative;
+    transition: background-color var(--duration-base) var(--ease-standard);
+
+    &:hover { background: var(--hover-wash); }
+  }
+
+  .select {
+    @include interactive.control-reset;
+    @include type.role(body-strong);
+    display: block;
+    max-width: 100%;
+    text-align: start;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    &:focus-visible { outline: none; }
+
+    &:focus-visible::after {
+      @include interactive.focus-ring;
+      outline-offset: calc(var(--ring-focus) * -1);
+    }
+  }
 
   .main {
     display: flex;

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+  import type { Transaction } from "../../types/transactions"
+
   const route = useRoute()
 
   const one = (value: unknown) => (typeof value === "string" && value ? value : undefined)
@@ -8,7 +10,30 @@
     category: one(route.query.category),
   }))
 
-  const { data: transactions, error } = await useTransactions(query)
+  const { data: transactions, error, refresh } = await useTransactions(query)
+
+  const editing = ref<Transaction | null>(null)
+  const editingNow = computed(() => {
+    const id = editing.value?.id
+    if (id === undefined) return null
+    const fresh = transactions.value?.days.flatMap((day) => day.transactions).find((row) => row.id === id)
+    return fresh ?? editing.value
+  })
+  let refreshing: Promise<void> = Promise.resolve()
+
+  function saved() {
+    refreshing = refresh()
+  }
+
+  async function closeEditor() {
+    const id = editing.value?.id
+    if (id === undefined) return
+    editing.value = null
+    await refreshing
+    await nextTick()
+    const target = document.getElementById(`transaction-${id}`) ?? document.getElementById("transactions-heading")
+    target?.focus()
+  }
 
   function filter(name: "account" | "category") {
     return computed({
@@ -34,8 +59,9 @@
 <template>
   <DStack :gap="10">
     <DStack as="header" :gap="2">
-      <DText as="h1" variant="h1">Transactions</DText>
+      <DText id="transactions-heading" as="h1" variant="h1" tabindex="-1">Transactions</DText>
       <DText as="p" variant="body" tone="secondary">Every transaction across your accounts, a month at a time.</DText>
+      <DText as="p" variant="small"><DLink to="/transactions/payees">Names and the bank descriptions behind them</DLink></DText>
     </DStack>
 
     <DCard v-if="error" tone="danger" heading="Could not load transactions" :description="error.message" />
@@ -60,8 +86,16 @@
       />
       <template v-else>
         <TransactionsSummary :totals="transactions.totals" />
-        <TransactionsList :days="transactions.days" />
+        <TransactionsList :days="transactions.days" @edit="editing = $event" />
       </template>
+      <TransactionEditor
+        v-if="editingNow"
+        :key="editingNow.id"
+        :transaction="editingNow"
+        :categories="transactions.categories"
+        @saved="saved"
+        @close="closeEditor"
+      />
     </template>
   </DStack>
 </template>
