@@ -1,5 +1,9 @@
 <script setup lang="ts">
-  /** The `cells` slot holds extra columns: beside the figures on wide screens, on a line of their own below. */
+  /**
+   * The `cells` slot holds extra columns: beside the figures on wide screens, on a line of their own below.
+   * `bar` is a fraction from 0 to 1, drawn as a thin bar under the row so a list can be compared at a glance.
+   * `compact` suits a single short cell: on small screens it sits under the value instead of on a line of its own.
+   */
   defineProps<{
     heading: string
     meta?: string
@@ -7,11 +11,13 @@
     valueTone?: "success" | "warning" | "danger"
     valueCaption?: string
     valueCaptionTone?: "warning"
+    bar?: number
+    compact?: boolean
   }>()
 </script>
 
 <template>
-  <li class="row" :class="{ columns: $slots.cells }">
+  <li class="row" :class="{ columns: $slots.cells, compact }">
     <div class="main">
       <span class="title t-body-strong">{{ heading }}</span>
       <span v-if="meta" class="meta t-small">{{ meta }}</span>
@@ -22,6 +28,9 @@
       <span v-if="valueCaption" class="caption t-small" :class="valueCaptionTone && `tone-${valueCaptionTone}`">
         {{ valueCaption }}
       </span>
+    </div>
+    <div v-if="bar !== undefined" class="bar" aria-hidden="true">
+      <span class="fill" :style="{ width: `${Math.min(Math.max(bar, 0), 1) * 100}%` }" />
     </div>
   </li>
 </template>
@@ -56,6 +65,37 @@
     @include mq.up(lg) {
       flex: none;
       order: 0;
+    }
+  }
+
+  // The row's text already gives the figure, so the bar is decoration for the eye only.
+  .bar {
+    flex: 0 0 100%;
+    order: 2;
+    height: var(--space-1);
+    border-radius: var(--radius-pill);
+    background: var(--tint-fill);
+    overflow: hidden;
+  }
+
+  .fill {
+    display: block;
+    height: 100%;
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+  }
+
+  .compact {
+    @include mq.down(lg) {
+      display: grid;
+      grid-template: "main figures" "main cells" "bar bar" / 1fr auto;
+      gap: var(--space-2) var(--space-6);
+      padding-block: var(--space-5);
+
+      .main { grid-area: main; align-self: start; }
+      .figures { grid-area: figures; min-width: 0; }
+      .cells { grid-area: cells; }
+      .bar { grid-area: bar; margin-top: var(--space-2); }
     }
   }
 

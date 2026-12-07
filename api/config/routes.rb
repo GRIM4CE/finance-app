@@ -4,6 +4,7 @@ Rails.application.routes.draw do
   resources :payees
   resources :entries do
     get :months, on: :collection
+    get :summary, on: :collection
   end
   resources :categories
   resources :users

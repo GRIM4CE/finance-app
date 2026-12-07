@@ -42,4 +42,32 @@
   --focus-ring: var(--color-yale-300);
   --selection: rgba(104, 172, 215, 0.3);
   --scrim: rgb(11 29 40 / 0.7);
+
+  /* Chart series. A category always takes the series of its id (see SERIES_COUNT
+     in the activity layer), so its colour is the same in every period and view.
+     `none` is for entries with no category; `other` for the small parts a chart
+     folds together. */
+  --series-1: var(--color-chart-blue);
+  --series-2: var(--color-chart-orange);
+  --series-3: var(--color-chart-aqua);
+  --series-4: var(--color-chart-yellow);
+  --series-5: var(--color-chart-magenta);
+  --series-6: var(--color-chart-green);
+  --series-7: var(--color-chart-violet);
+  --series-8: var(--color-chart-blue-light);
+  --series-9: var(--color-chart-orange-light);
+  --series-10: var(--color-chart-aqua-light);
+  --series-11: var(--color-chart-yellow-light);
+  --series-12: var(--color-chart-magenta-light);
+  --series-13: var(--color-chart-green-light);
+  --series-14: var(--color-chart-violet-light);
+  --series-15: var(--color-chart-blue-deep);
+  --series-16: var(--color-chart-orange-deep);
+  --series-17: var(--color-chart-aqua-deep);
+  --series-18: var(--color-chart-yellow-deep);
+  --series-19: var(--color-chart-magenta-deep);
+  --series-20: var(--color-chart-green-deep);
+  --series-21: var(--color-chart-violet-deep);
+  --series-none: var(--color-chart-grey);
+  --series-other: var(--color-yale-600);
 }

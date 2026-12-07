@@ -10,6 +10,32 @@
   --color-yale-blue: #1b4965;
   --color-info-violet: #8b8bd6;
 
+  /* Chart hues: seven, each in three steps, so every category can keep a colour
+     of its own. The base steps are the most distinct; the light and deep steps
+     of neighbouring hues are close, which is why a chart also names its parts. */
+  --color-chart-grey: #98a2a9;
+  --color-chart-blue: #338ced;
+  --color-chart-orange: #e76624;
+  --color-chart-aqua: #00a888;
+  --color-chart-yellow: #d28e05;
+  --color-chart-magenta: #e24d8b;
+  --color-chart-green: #0aac23;
+  --color-chart-violet: #9887ef;
+  --color-chart-blue-light: #90c3ff;
+  --color-chart-orange-light: #ffb08d;
+  --color-chart-aqua-light: #8fd6c0;
+  --color-chart-yellow-light: #f7cb90;
+  --color-chart-magenta-light: #ffa0c0;
+  --color-chart-green-light: #8ed98c;
+  --color-chart-violet-light: #cdc5ff;
+  --color-chart-blue-deep: #256ebd;
+  --color-chart-orange-deep: #ba501a;
+  --color-chart-aqua-deep: #00866c;
+  --color-chart-yellow-deep: #aa7307;
+  --color-chart-magenta-deep: #b53b6e;
+  --color-chart-green-deep: #038919;
+  --color-chart-violet-deep: #7a6cc1;
+
   /* Yale Blue is the neutral: the source color sits at 700. */
   --color-yale-50: #e1eef7;
   --color-yale-100: #c3deef;

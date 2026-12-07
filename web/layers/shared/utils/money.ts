@@ -20,3 +20,9 @@ export function formatPercent(fraction: number): string {
     .format(fraction)
     .replace("-", MINUS)
 }
+
+/** Formats a fraction (0.287) as a whole-number share of a total (29%). Anything under half a percent reads "<1%". */
+export function formatShare(fraction: number): string {
+  if (fraction > 0 && fraction < 0.005) return "<1%"
+  return new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 0 }).format(fraction)
+}

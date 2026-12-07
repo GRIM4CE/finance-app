@@ -5,9 +5,7 @@ class EntriesController < ApplicationController
   def index
     @entries = Entry.includes(:account, :category, :payee).order(occurred_on: :desc, id: :desc)
     @entries = @entries.in_month(params[:month]) if params[:month].present?
-    @entries = @entries.where(account_id: params[:account_id]) if params[:account_id].present?
-    @entries = @entries.where(category_id: params[:category_id]) if params[:category_id].present?
-    @entries = @entries.uncategorized if params[:uncategorized].present?
+    @entries = filter_by_account_and_category(@entries)
 
     render json: @entries.as_json(
       include: {
@@ -23,6 +21,31 @@ class EntriesController < ApplicationController
     months = Entry.distinct.pluck(Arel.sql("to_char(occurred_on, 'YYYY-MM')"))
 
     render json: months.sort
+  end
+
+  # GET /entries/summary?from=2026-01-01&to=2026-12-31&kind=income
+  def summary
+    currency = params[:currency].presence || "USD"
+    entries = Entry.between(params[:from], params[:to]).joins(:account).where(accounts: { currency: currency })
+    entries = filter_by_account_and_category(entries)
+    spending = entries.spending
+    income = entries.income
+
+    selected, sign = params[:kind] == "income" ? [ income, 1 ] : [ spending, -1 ]
+
+    by_category = selected.group("categories.id", "categories.name").sum(:amount_cents)
+    by_account = selected.joins(:account).group("accounts.id", "accounts.name").sum(:amount_cents)
+
+    render json: {
+      from: params[:from],
+      to: params[:to],
+      spending: -spending.sum(:amount_cents),
+      income: income.sum(:amount_cents),
+      currency: currency,
+      count: selected.count,
+      by_category: by_category.map { |(id, name), total| { id: id, name: name, total: sign * total } },
+      by_account: by_account.map { |(id, name), total| { id: id, name: name, total: sign * total } }
+    }
   end
 
   # GET /entries/1
@@ -64,5 +87,12 @@ class EntriesController < ApplicationController
     # Only allow a list of trusted parameters through.
     def entry_params
       params.expect(entry: [ :account_id, :category_id, :amount_cents, :occurred_on, :description, :payee_id, :external_id ])
+    end
+
+    def filter_by_account_and_category(entries)
+      entries = entries.where(account_id: params[:account_id]) if params[:account_id].present?
+      entries = entries.where(category_id: params[:category_id]) if params[:category_id].present?
+      entries = entries.uncategorized if params[:uncategorized].present?
+      entries
     end
 end

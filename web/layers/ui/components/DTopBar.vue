@@ -9,6 +9,10 @@
     items: NavItem[]
     measure?: "content" | "reading" | "dense" | "shell"
   }>()
+
+  // A link stays current on its subpages, such as Activity on /activity/income.
+  const route = useRoute()
+  const isCurrent = (to: string) => route.path === to || route.path.startsWith(`${to}/`)
 </script>
 
 <template>
@@ -20,11 +24,12 @@
         :key="item.to"
         :to="item.to"
         class="link"
+        :class="{ current: isCurrent(item.to) }"
         :aria-label="item.icon ? item.label : undefined"
         :title="item.icon ? item.label : undefined"
       >
         <DIcon v-if="item.icon" :name="item.icon" />
-        <template v-else>{{ item.label }}</template>
+        <span v-else class="label" :data-label="item.label">{{ item.label }}</span>
       </NuxtLink>
     </nav>
   </header>
@@ -62,7 +67,23 @@
     flex: none;
     white-space: nowrap;
 
-    &[aria-current="page"] {
+    // The label always takes the width of its bold form, so making a link current moves nothing.
+    .label {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+
+      &::after {
+        content: attr(data-label);
+        height: 0;
+        overflow: hidden;
+        font-weight: var(--weight-strong);
+        visibility: hidden;
+        user-select: none;
+      }
+    }
+
+    &.current {
       color: var(--text-primary);
       font-weight: var(--weight-strong);
     }

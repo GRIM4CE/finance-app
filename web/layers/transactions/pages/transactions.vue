@@ -42,27 +42,12 @@
     <DCard v-if="error" tone="danger" heading="Could not load transactions" :description="error.message" />
     <template v-else-if="transactions">
       <div class="toolbar">
-        <nav class="months" aria-label="Month">
-          <DButton
-            variant="ghost"
-            :to="monthLink(transactions.previousMonth)"
-            :disabled="!transactions.previousMonth"
-            aria-label="Previous month"
-            class="step"
-          >
-            <DIcon name="chevron-left" />
-          </DButton>
-          <DText variant="h3" tone="primary" class="month">{{ formatMonth(transactions.month) }}</DText>
-          <DButton
-            variant="ghost"
-            :to="monthLink(transactions.nextMonth)"
-            :disabled="!transactions.nextMonth"
-            aria-label="Next month"
-            class="step"
-          >
-            <DIcon name="chevron-right" />
-          </DButton>
-        </nav>
+        <DStepper
+          unit="Month"
+          :label="formatMonth(transactions.month)"
+          :previous="monthLink(transactions.previousMonth)"
+          :next="monthLink(transactions.nextMonth)"
+        />
         <div class="filters">
           <DSelect v-model="account" label="Account" :options="accountOptions" />
           <DSelect v-model="category" label="Category" :options="categoryOptions" />
@@ -89,20 +74,6 @@
     align-items: flex-end;
     justify-content: space-between;
     gap: var(--space-6) var(--space-8);
-  }
-
-  .months {
-    display: flex;
-    align-items: center;
-    gap: var(--space-5);
-  }
-
-  // An icon alone needs even padding, not a text button's wide sides.
-  .step { padding: var(--space-3); }
-
-  .month {
-    min-width: 9.5rem;
-    text-align: center;
   }
 
   .filters {

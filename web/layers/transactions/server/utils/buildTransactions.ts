@@ -13,6 +13,14 @@ export type ApiEntry = {
 
 export type ApiNamed = { id: number; name: string }
 
+export type ApiAccountName = ApiNamed & { currency: string }
+
+/**
+ * The totals of `GET /entries/summary` for one currency. Rails decides what counts: transfers
+ * are left out, a refund lowers spending, and uncategorized entries go by their sign.
+ */
+export type ApiTotals = { currency: string; income: number; spending: number }
+
 export type TransactionSources = {
   /** Every month that has entries, oldest first, as `YYYY-MM`. */
   months: string[]
@@ -20,6 +28,8 @@ export type TransactionSources = {
   entries: ApiEntry[]
   accounts: ApiNamed[]
   categories: ApiNamed[]
+  /** The month's totals under the same filters as `entries`, one per currency. */
+  totals: ApiTotals[]
 }
 
 const options = (records: ApiNamed[]): FilterOption[] =>
@@ -27,28 +37,11 @@ const options = (records: ApiNamed[]): FilterOption[] =>
     .map((record) => ({ value: String(record.id), label: record.name }))
     .sort((a, b) => a.label.localeCompare(b.label))
 
-/**
- * Income and spending follow the entry's category, so a refund lowers spending instead of
- * counting as income. Uncategorized entries go by their sign, and transfers are left out.
- */
-function totalsFor(entries: ApiEntry[]): PeriodTotal[] {
-  const totals = new Map<string, PeriodTotal>()
-
-  for (const entry of entries) {
-    const kind = entry.category?.kind
-    if (kind === "transfer") continue
-
-    const { currency } = entry.account
-    const total = totals.get(currency) ?? { currency, income: 0, spending: 0, net: 0 }
-    const isIncome = kind ? kind === "income" : entry.amount_cents > 0
-
-    if (isIncome) total.income += entry.amount_cents
-    else total.spending -= entry.amount_cents
-    total.net += entry.amount_cents
-    totals.set(currency, total)
-  }
-
-  return [...totals.values()]
+/** A currency with no income or spending in the month has no row. Net is what came in less what went out. */
+function totalsFor(totals: ApiTotals[]): PeriodTotal[] {
+  return totals
+    .filter((total) => total.income !== 0 || total.spending !== 0)
+    .map(({ currency, income, spending }) => ({ currency, income, spending, net: income - spending }))
 }
 
 /** Arranges one month of entries for the Transactions page: grouped by day, with the month's totals. */
@@ -73,7 +66,7 @@ export function buildTransactions(sources: TransactionSources, month: string): T
     month,
     previousMonth: sources.months.filter((other) => other < month).at(-1) ?? null,
     nextMonth: sources.months.find((other) => other > month) ?? null,
-    totals: totalsFor(sources.entries),
+    totals: totalsFor(sources.totals),
     days,
     accounts: options(sources.accounts),
     categories: options(sources.categories),
